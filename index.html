@@ -1392,7 +1392,7 @@ const HERO={id:'student',name:'Студент',tag:'пільговий прої�
    {k:'look',t:'Подивитись, але не купити',d:{h:1},dur:60,r:'Поміряв кросівки мрії. Скоро.',art:'mall_sale'},
    {k:'food',t:'Фудкорт',d:{m:-200,h:1,n:1},dur:60,r:'Бургер і картопля. Студентське щастя.',art:'mall_foodcourt'}],
   bus:[{k:'parcel',t:'Забрати посилку від мами',d:{h:1},dur:30,jars:2,weekly:1,r:'Маршрутка з Лозуватки привезла закрутки й записку «Їж нормально».',art:'mom_parcel'}],
-  garages:[{k:'weed',c34:'weed',t:'Віднести «посилку» (ризиковано)',d:{m:800,n:-1},dur:60,r:'Передав пакунок і швидко пішов. Гроші в кишені, серце калатає.',art:'shady_guy'},{k:'phones',t:'Ремонтувати телефони',d:{m:350,n:-1},dur:150,r:'Дві заміни екрана й одна батарея. Руки тремтять, гаманець радіє.',art:'phone_repair'},
+  garages:[{k:'weed',c34:'weed',t:'Віднести «посилку» (ризиковано)',d:{m:800,n:-1},dur:60,r:'Передав пакунок і швидко пішов. Гроші в кишені, серце калатає.',art:'shady_guy'},{k:'phones',t:'Шиномонтаж: перекидати колеса',d:{m:350,n:-1},dur:150,r:'Дванадцять коліс за вечір — сезон. Спина гуде, гаманець радіє.',art:'flat_tire'},
    {k:'garage',t:'Допомогти в гаражах',d:{m:350,n:-1},dur:180,r:'Перебрали карбюратор. Руки в мастилі.',art:'garages'}],
   clinic:[{k:'vit',t:'Аптека: вітаміни',d:{m:-150,n:1},dur:30,r:'Вітамін С і порада фармацевтки.',art:'pharmacy'},
     {k:'doc',t:'Прийом у лікаря',d:{m:-100,n:2},dur:90,r:'Лікарка вислухала, виписала ліки й сказала більше спати.',art:'doctor'}]},
@@ -1784,7 +1784,8 @@ function tryInbound(){try{cbTick();}catch(x){}if(storyInbound())return;if(!canIn
  shuffle(opts).some(f=>f());}
 function lastIn(){return G.ph.m[G.ph.m.length-1];}
 // доручення «по дорозі»
-function errandOffer(k){const locs=Object.keys(HERO.places).filter(l=>l!=='bus'&&DP.it[l]&&DP.at[l]);const loc=pick(locs);const it=pick(DP.it[loc]);
+const ERR={st_petro:{uni:['книжку з бібліотеки'],office:['каву на виніс']},st_valya:{market:['яблук','меду','хліба'],clinic:['краплі в аптеці','вітаміни в аптеці']},st_mom:{market:['яблук','меду'],clinic:['вітаміни в аптеці']},st_dima:{garages:['ключ на 10'],market:['хліба'],mall:['зарядку','батарейки'],river:['наживку'],office:['квитки в кіно']},st_oksana:{uni:['книжку з бібліотеки'],office:['каву на виніс'],mall:['зарядку']}};
+function errandOffer(k){const E=ERR[k]||{};const locs=Object.keys(HERO.places).filter(l=>E[l]&&DP.at[l]);if(!locs.length)return false;const loc=pick(locs);const it=pick(E[loc]);
  const t=DP.tpl[k].replace('{at}',DP.at[loc]).replace('{it}',it);
  if(!inbound(k,t+`\n📌 ${HERO.places[loc].n} · сьогодні · за бажанням`,['Добре, захоплю 👍','Сьогодні не вийде'],'err'+k+loc+it))return false;
  lastIn().err={k,loc,it};return true;}
@@ -3253,7 +3254,7 @@ function camAdd(p){if(!G||!p)return;p=String(p);if(p.indexOf('img/student/')<0&&
 function camEvening(how){if(!c34On())return;const din=(G.borsch||0)>0&&how?'ph/din_borsch':!how?'ph/din_bread':G.momVisit===G.dk||(G.dorm&&G.dorm.evicted)?'ph/din_cutlets':pick(['ph/din_noodles','ph/din_shawarma','ph/din_pelmeni']);camAdd(din);
  if(G.pet==='cat'&&!G.catMom){const L=(G.petPure?['per_laptop','per_basket','per_books','per_bowl','per_blanket','per_snow']:['cat_notes','cat_box','cat_window','cat_sausage','cat_hoodie','cat_yawn']).map(x=>'ph/'+x).filter(x=>!(G.cam||[]).includes(x)&&(x!=='ph/per_snow'||G.season==='winter'));if(L.length)camAdd(pick(L));}}
 function c34SendPhoto(k,i){const p=(G.cam||[])[i];if(!p||!G.rel[k]||(G.bat||0)<=0||G.crack===2)return;me(k,'📷');const mm=G.ph.m[G.ph.m.length-1];mm.img=p;c34Answered(k);
- batUse(2);if(k==='st_valya'&&/cat_|per_/.test(p)){G.catPhotoValya=1;msg(k,'Це в тебе в кімнаті кіт?! 🤨',null,true);return;}  {const N=G.phN||(G.phN={});const key=k+'_'+G.dk;N[key]=(N[key]||0)+1;if(N[key]>1){const A=PH2[k]||['🙂'];msg(k,A[(N[key]-2)%A.length],null,true);return;}if(cbPhoto(k,p))return;}
+ batUse(2);if(k==='st_valya'&&/cat_|per_/.test(p)){G.catPhotoValya=1;const m=msg(k,'Це в тебе в кімнаті кіт?! 🤨',CB.v_cat.o.map(x=>x[0]),true);m.cb='v_cat';return;}  {const N=G.phN||(G.phN={});const key=k+'_'+G.dk;N[key]=(N[key]||0)+1;if(N[key]>1){const A=PH2[k]||['🙂'];msg(k,A[(N[key]-2)%A.length],null,true);return;}if(cbPhoto(k,p))return;}
  const liked=TASTE[k]&&TASTE[k].test(p);const L=G.phLike||(G.phLike={});
  if(liked){if(L[k]!==G.dk){L[k]=G.dk;rel(k,1);}msg(k,pick(LIKE[k]),null,true);}else msg(k,pick(MEH[k]),null,true);}
 // ситуації для платних служб
@@ -3401,8 +3402,8 @@ function v1News(){const n=G.news;const hol=holToday();const img=hol?HOLIMG[hol]:
  return `<div class="v1"><div class="tscr gtscr lockscr"><div class="nw"><div class="nw-h"><button class="nw-back" data-a="lkback">‹</button><span class="nw-av">⚡</span><div><b>Кривбас ⚡ Новини</b><small>12,4 тис. підписників</small></div></div><div class="nw-list">${B}</div><div class="lk-go"><button class="btn btn-main mstart" data-a="startday">${G.wk?'🌤 Вийти з дому':G.momTrip?'🏠 Прокинутись у мами':'🌞 Почати день'}</button></div></div></div></div>`;}
 
 // ===================== 3.5 · телефон =====================
-const APP_MAIN=[['msgs','💬','Повідомлення'],['contacts','👥','Контакти'],['web','📒','Е-журнал'],['bank','💳','Банк'],['gal','📷','Галерея'],['gig','💻','Фриланс']];
-const APP_MORE=['bar','radio','dream','docs','nav','news','wx','cal','calls'];
+const APP_MAIN=[['msgs','💬','Повідомлення'],['contacts','👥','Контакти'],['web','📒','Е-журнал'],['bank','💳','Банк'],['bar','🛒','Барахолка'],['gal','📷','Галерея'],['gig','💻','Фриланс']];
+const APP_MORE=['radio','dream','docs','nav','news','wx','cal','calls'];
 function appMore(){const L=APPS.filter(a=>APP_MORE.includes(a[0]));return phHead('📁 Ще')+`<div class="phapps">${L.map(([k,i,n])=>`<button data-a="ph" data-v="${k}"><span class="phai">${i}</span><small>${n}</small></button>`).join('')}</div>`;}
 function appPick(k){const C=G.cam||[];return phHead('📷 Фото для: '+esc(PN(k)))+(C.length?`<div class="phgal camgal">${C.map((p,i)=>`<button data-a="phsend" data-k="${k}" data-v="${i}"><img src="${SRC(HERO.img+p+'.webp')}" alt="" loading="lazy"></button>`).join('')}</div><p class="small">Натисни фото — і воно піде в чат.</p>`:'<p class="note">Фото ще немає. Вони зʼявляються, коли ти ходиш містом, вечеряєш чи граєшся з котом.</p>');}
 // фото тільки від знайомих і тих, з ким тепло
@@ -3428,7 +3429,7 @@ const CALLS={
  mall:{f:'st_oksana',q:'Ходімо сьогодні в кіно в ТЦ? 🍿 Там нова комедія.',a:{k:'c_mall',t:'Кіно з Оксаною',d:{m:-150,h:2,n:1},dur:150,r:'Сміялися на весь зал. Після кіно Оксана сказала, що давно так не відпочивала.',art:'mall_cinema',rel:'st_oksana'},ok:()=>G.rel.st_oksana.r>=2&&!spoiled('st_oksana')},
  river:{f:'st_dima',q:'Бро, після пар на рибалку? 🎣 Дід з пʼятого поверху позичить вудки.',a:{k:'c_river',t:'Рибалка з Дімою',d:{n:2,h:1},dur:150,r:'Діма впіймав окуня і фотографував його хвилин десять. Ти просто сидів біля води — і це було найкраще за тиждень.',art:'river_fishing',rel:'st_dima'},ok:()=>G.rel.st_dima.r>=1},
  stadium:{f:'st_group',q:'Кривбас сьогодні грає вдома! ⚽ Хто з нами на стадіон? Квиток 100.',tw:['match'],a:{k:'c_stadium',t:'Кривбас з групою',d:{m:-100,h:2,n:1},dur:150,r:'Кричали так, що охрипли. Половина групи тепер знає, як тебе звати.',art:'stadium_match',rel:'st_oksana'},ok:()=>true},
- garages:{f:'st_dima',q:'Мені в гаражі принесли пʼять телефонів на ремонт. Допоможеш? 350 твої 💪',tw:['phones'],a:{k:'c_garages',t:'Ремонт телефонів у Діминому гаражі',d:{m:350,n:-1},dur:150,r:'Пʼять телефонів за вечір: Діма паяв, ти розбирав і чистив. Усі пʼять запрацювали.',art:'phone_repair',rel:'st_dima'},ok:()=>G.rel.st_dima.r>=2&&!spoiled('st_dima')},
+ garages:{f:'st_dima',q:'Дядько Коля в кооперативі кличе на шиномонтаж, людей бракує. Підеш зі мною? 350 твої 💪',tw:['phones'],a:{k:'c_garages',t:'Шиномонтаж з Дімою',d:{m:350,n:-1},dur:150,r:'Ти знімав колеса, Діма качав. Дядько Коля заплатив і нагодував салом з хлібом.',art:'garages',rel:'st_dima'},ok:()=>G.rel.st_dima.r>=2&&!spoiled('st_dima')},
  clinic:{f:'st_petro',q:'Студенте, якщо пропускали через хворобу — принесіть довідку з поліклініки. Одну «н» зніму.',a:{k:'c_clinic',t:'Довідка для Петра Івановича',d:{m:-50},dur:120,r:'Відсидів чергу, лікар підписав довідку. Одна «н» з журналу зникне.',art:'doctor'},ok:()=>c34On()&&u34().n>0&&G.dovW!==Math.floor(G.day/5)},
  bus:{f:'st_mom',q:'Передала тобі маршруткою сумку: закрутки й пиріжки 🫙 Забери на автостанції, водій чекає до вечора.',tw:['parcel'],a:{k:'c_bus',t:'Забрати мамину передачу',d:{h:1},dur:45,jars:3,r:'Важка сумка: три банки закруток і пиріжки ще теплі. Водій передав: «Мама просила, щоб ти їв нормально».',art:'mom_parcel',rel:'st_mom'},ok:()=>G.busW!==Math.floor(G.day/5)},
  office:{f:'st_group',q:'Шукають двох людей роздати листівки в центрі, 300 за дві години. Хто? 🙋',tw:['flyers'],a:{k:'c_office',t:'Листівки в центрі (з групи)',d:{m:300,n:-1},dur:120,r:'Роздав усе за годину сорок. Гроші одразу на картку.',art:'flyers'},ok:()=>true}};
@@ -3506,6 +3507,8 @@ const CB={
   o:[['Телефон сів, мам','Купи собі павербанк, я хвилююсь ❤️'],['Вибач, закрутився','Хоч смайлик кидай, щоб я знала ❤️']]},
  m_tired:{k:'st_mom',m:['Синку, щось ти мені не подобаєшся. Поспи сьогодні раніше, добре? ❤️','Голос у тебе втомлений, синку. Лягай сьогодні раніше ❤️'],
   o:[['Добре, мам','Цілую ❤️',()=>add({n:1})],['Все нормально','Мене не обдуриш 😔']]},
+ v_cat:{k:'st_valya',m:['Це в тебе в кімнаті кіт?! 🤨'],
+  o:[['Це сусідський, на хвилинку 😅','Ну дивись мені. Ще раз побачу — до коменданта!'],['Ну… так. Він тихий, чесно 🙏',()=>G.rel.st_valya.r>=3?'Ох… Ну хай уже живе, тільки щоб ніхто не бачив 🤫':'Тварин у кімнатах не можна! Чекаю, що вирішиш 😠',()=>{if(G.rel.st_valya.r>=3){G.catPhotoValya=0;rel('st_valya',1);}}]]},
  v_late:{k:'st_valya',m:['Ти на годинник дивився?! Гуртожиток не прохідний двір 😠','І де це ми шляємося до ночі? Я вам не швейцар двері відчиняти!'],
   o:[['Вибачте, транспорт став','Знаю я ваш транспорт. Ще раз — скажу коменданту.'],['Ось шоколадка, тьотю Валю 🍫','Ой, ну ладно вже… тихо тільки проходь, щоб не гупав.',()=>{add({m:-40});rel('st_valya',1);}]]}
 };
@@ -3515,7 +3518,7 @@ const CBMINE=[
  {f:'borsch',k:'st_mom',me:'Мам, я сам зварив борщ 🍲',r:['Ого, мій хазяїн! ❤️ Навіть без моєї підказки?','Ну все, тепер точно не пропадеш у тому гуртожитку ❤️ Пишаюсь!'],fx:()=>rel('st_mom',1)},
  {f:'pelmeni',k:'st_dima',me:'Бро, дякую за пельмені 🥟',r:['Та нема за що, бро. Головне, щоб ти ноги не простягнув до стипухи 🤝','Свої люди! Як розбагатієш — з тебе чай 😄'],fx:()=>rel('st_dima',1)},
  {f:'cover',k:'st_oksana',me:'Оксано, дякую, що прикрила 🙏',r:['Нема за що, але це в кредит ☕😏 Не забудь.','Звертайся, поки я добра 😌 Але кава за тобою!'],fx:()=>rel('st_oksana',1)},
- {f:'lab',k:'st_oksana',me:'Оксано, підкажи з завтрашньою парою?',r:['Лови фото моєї чернетки, тільки не списуй слово в слово 🙃','Зараз скину схему, розберешся — там не складно 😉'],fx:()=>{G.prep=1;toastLater('📒 Підказка від Оксани: наступна оцінка +1');}},
+ {f:'lab',k:'st_oksana',me:'Оксано, підкажи з завтрашньою парою?',img:'ph/ok_notes',r:['Лови фото моєї чернетки, тільки не списуй слово в слово 🙃','Ось моя схема, розберешся — там не складно 😉'],fx:()=>{G.prep=1;toastLater('📒 Підказка від Оксани: наступна оцінка +1');}},
  {f:'pay',k:'st_dima',me:'Бро, шаурма за мною 😏',r:['О, оце розмова! О сьомій біля зупинки, не спізнюйся 🌯🔥','Красень! Я вже голодний, біжу взуватися 😎'],fx:()=>{add({m:-80,h:1});rel('st_dima',1);}},
  {f:'late',k:'st_valya',me:'Тьотю Валю, вибачте за вчора 🙏',r:['Ладно вже, на перший раз прощаю. Але щоб більше без нічних походів!','Отож бо й воно, думати треба головою. Йди вже на пари.'],fx:()=>rel('st_valya',1)}
 ];
@@ -3532,9 +3535,9 @@ function cbSend(id,t){const D=CB[id];(G.cbL||(G.cbL={}))[id]=G.dk;const m=msg(D.
 // черга: що не встигло — пробуємо знову; старше дня — забуваємо
 function cbTick(){if(!G||!G.cbQ||!c34On())return;G.cbQ=G.cbQ.filter(x=>x.dk>=G.dk-0&&x.dk<=G.dk+1);
  G.cbQ.slice().forEach(x=>{if(x.dk!==G.dk)return;if(cbFree(CB[x.id].k)&&cbSend(x.id,x.t))G.cbQ=G.cbQ.filter(y=>y!==x);});}
-function cbAnswer(m,i,k){const D=CB[m.cb];const o=D&&D.o[i];if(!o)return;if(o[1])msg(k,o[1],null,true);try{if(o[2])o[2]();}catch(x){}}
+function cbAnswer(m,i,k){const D=CB[m.cb];const o=D&&D.o[i];if(!o)return;const r=typeof o[1]==='function'?o[1]():o[1];if(r)msg(k,r,null,true);try{if(o[2])o[2]();}catch(x){}}
 function cbMine(k){const T=G.cbT||{};const U=G.cbMU||(G.cbMU={});return CBMINE.find(x=>x.k===k&&T[x.f]===G.dk&&U[x.f]!==G.dk)||null;}
-function cbMineSay(k){const x=cbMine(k);if(!x)return;(G.cbMU||(G.cbMU={}))[x.f]=G.dk;me(k,x.me);const U=G.cbU||(G.cbU={});const n=U['mine_'+x.f]||0;U['mine_'+x.f]=n+1;msg(k,x.r[n%x.r.length],null,true);G.ph.unread--;try{x.fx();}catch(e){}}
+function cbMineSay(k){const x=cbMine(k);if(!x)return;(G.cbMU||(G.cbMU={}))[x.f]=G.dk;me(k,x.me);const U=G.cbU||(G.cbU={});const n=U['mine_'+x.f]||0;U['mine_'+x.f]=n+1;const rm=msg(k,x.r[n%x.r.length],null,true);if(x.img)rm.img=x.img;G.ph.unread--;try{x.fx();}catch(e){}}
 // вечір: що сталося за день
 function cbEvening(){if(!c34On())return;
  if(G.nerves<=2&&cbFree('st_mom'))cbFire('m_tired');else if(G.nerves<=3)cbFire('d_tired');
