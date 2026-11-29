@@ -1177,6 +1177,10 @@ html,body{overflow-x:hidden}
 .phz{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
 .phz img{max-width:100%;max-height:78%;border-radius:12px}
 .phz button{background:#fff;color:#222;border:0;border-radius:20px;padding:8px 18px;font-weight:600}
+.msec small{display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
+.wksum{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.wksum h3{margin:0 0 6px;font-size:16px}.wksum ul{list-style:none;margin:0;padding:0}.wksum li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.wksum li:last-child{border:0}.wksum small.up{color:#7bd88f}.wksum small.dn{color:#ff8a80}.wksum .note{margin:6px 0 0;font-size:13px}
 .dk{display:flex;flex-direction:column;gap:8px;align-items:stretch}.dkimg{width:100%;height:110px;object-fit:cover;border-radius:10px}
 .dkt{font-size:14px;text-align:center}.dkt .red{color:#e53935}.dkarow{display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px;font-size:14px}
 .dkh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -1454,6 +1458,7 @@ const durT=m=>m>=60?(m%60?`${Math.floor(m/60)} год ${m%60} хв`:`${m/60} г�
 const sg=v=>(v>0?'+':'')+v;
 function fx(d){if(!d)return '';return [d.m?`💰${sg(d.m)}`:'',d.n?`😌${sg(d.n)}`:'',d.h?`😊${sg(d.h)}`:''].filter(Boolean).join(' ');}
 
+const PMN={day:'☕ Один день',fast:'⚡ Тиждень',hard:'🔥 Хардкор 🔞'},PMS={day:'~5–10 хв',fast:'~20–30 хв',hard:'тиждень · 18+'};
 const MODES={fast:{n:'Швидка',weeks:1,dreamBase:1050},hard:{n:'Хардкор 🔞',weeks:1,dreamBase:1050,hard:true},normal:{n:'Звичайна',weeks:2,dreamBase:1150},month:{n:'Місяць',weeks:4,dreamBase:1250},day:{n:'Один день',weeks:0,dreamBase:400}};
 
 // ---------- збереження ----------
@@ -1493,7 +1498,7 @@ function startDay(){G.log=[];G.dk=(G.dk||0)+1;G.phase='morning';G.slot=G.wk?1:0;
  if(dow()===2&&!G.wk&&G.mode!=='day'){add({n:-1});msg.push('📚 Середа: пари до вечора — −1 нерв');}
  // рахунки списуються самі
  billsWeek(msg);
- G.morningLog=msg;{const w=wxToday();if((w==='rain'||w==='snow')&&G.dk-(G.ph.wxR||-9)>=3&&rnd()<0.5){G.ph.wxR=G.dk;react(w);}}try{c34Silence();c34Chores();c34Daily();}catch(x){}try{c34Photos();c34Services();}catch(x){}tryInbound();G.hist.push(G.money);
+ G.morningLog=msg;{const w=wxToday();if((w==='rain'||w==='snow')&&G.dk-(G.ph.wxR||-9)>=3&&rnd()<0.5){G.ph.wxR=G.dk;react(w);}}try{c34Silence();c34Chores();c34Daily();}catch(x){}try{c34Photos();c34Services();}catch(x){}try{wkSnapTake();}catch(x){}tryInbound();G.hist.push(G.money);
  // план пар
  const P=D.plans.filter(p=>(p.s||[])[0]==='uni');G.plan=Object.assign({},pick(P.length?P:D.plans));G.planOk=null;
  checkEnd();}
@@ -2395,12 +2400,11 @@ function lastCfg(){try{return JSON.parse(ST('kr3-last','null'));}catch(e){return
 var WXO=[['life','🌦 Як у житті'],['summer','☀️ Літо'],['mid','🍂 Осінь'],['winter','❄️ Зима']];
 function wxNote(v){return v==='life'?'Пора року за календарем, а погода міняється, як у житті.':v==='winter'?'Зима: опалення 150 грн щотижня, ожеледь, пішки важче, Новий рік.':v==='summer'?'Літо: спека, карʼєр, літні події.':'Осінь чи весна: дощі, тумани, звичайна погода.';}
 function segA(a,opts,cur){return `<div class="seg">${opts.map(([v,l])=>`<button data-a="${a}" data-k="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;}
-function modeSheet(){const k=UI.mode,c=UI.cfg;const t={normal:'🏠 Звичайна',month:'📅 Місяць',hard:'🔥 Хардкор 🔞'}[k];
- ovShow('msheet',`<div id="setov" style="display:flex"><div class="setbox setv2"><div class="sethead"><button class="setback" data-x="msheet">← Назад</button><h2>${t}</h2></div>${k==='hard'?`<section class="scard"><h3>⏳ Скільки грати?</h3>${segA('mw',[[1,'Тиждень'],[2,'2 тижні'],[4,'Місяць']],c.weeks)}<p class="note">Щотижня криза на 3 дні, рахунки на 25% дорожчі. Кожен другий не доживає.</p></section>`:''}<section class="scard"><h3>🌦 Погода</h3>${segA('mwx',WXO,c.season)}<p class="note">${wxNote(c.season)}</p></section>${k==='hard'?`<section class="scard"><h3>⚔️ Залізний режим</h3><button class="setrow" data-a="miron" aria-pressed="${!!c.iron}"><span class="si">⚔️</span><span class="st">${c.iron?'Увімкнено':'Вимкнено'}<small>тисни, щоб змінити</small></span><span class="sw${c.iron?' on':''}"></span></button><p class="note">Одне життя: без секретів і без збереження — вийшов, і гру не продовжиш.</p></section>`:''}<button class="btn btn-main" data-a="mgo">Далі: обрати героя →</button></div></div>`);}
-function v1Modes(){const L=lastCfg();return v1(`<div class="stephead"><span>Крок 1 з 3</span><h2>Як граємо?</h2></div>${L?`<button class="mlast" data-a="mlast"><span>🔁</span><div><b>Як минулого разу</b><small>${esc(MODES[L.mode]?MODES[L.mode].n:'')}${L.cfg&&L.cfg.weeks&&L.mode==='hard'?' · '+(L.cfg.weeks===1?'тиждень':L.cfg.weeks===2?'2 тижні':'місяць'):''} · ${esc((WXO.find(x=>x[0]===((L.cfg||{}).season||'life'))||WXO[0])[1])} · ${esc((petList()[L.pet||0]||petList()[0])[3])}</small></div></button>`:''}<h3 class="msec">🙋 Сам</h3>
- ${mcard('fast','⚡','Швидка','Щоб розібратися або пограти на перерві',['👤 1','📅 тиждень','⏱ ~15 хв'],'●○○','big','mode_fast','👍 Для першої гри')}
- <div class="mgrid">${mcard('normal','🏠','Звичайна','вихідні, поїздка до мами, більше історій',['👤 1','📅 2 тижні','⏱ ~30 хв'],'●●○','','mode_normal')}${mcard('month','📅','Місяць','довга гра на кілька вечорів',['👤 1','📅 4 тижні','⏱ вечори'],'●●●','','mode_month')}${mcard('hard','🔥','Хардкор 🔞','кримінал, нічне місто, жесть',['👤 1','📅 тиждень','⏱ 15+ хв'],'●●●','hardc','mode_hard')}${mcard('day','☕','Один день','поки чекаєш маршрутку',['👤 1','📅 1 день','⏱ ~5 хв'],'●○○','sun','mode_day')}</div>
- <h3 class="msec">👥 Разом</h3><div class="mgrid">${mcard('hot','📱','На одному телефоні','передаєте телефон по колу',['👤 2–4','📅 на вибір','⏱ ~30 хв'],'','tog','mode_hot')}${mcard('online','🌐','Онлайн з друзями','кожен зі свого телефона',['👤 2–4','📅 на вибір','⏱ ~30 хв'],'','onl','mode_online')}</div>
+function modeSheet(){const k=UI.mode,c=UI.cfg;const t={normal:'🏠 Звичайна',month:'📅 Місяць',hard:'🔥 Хардкор'}[k];
+ ovShow('msheet',`<div id="setov" style="display:flex"><div class="setbox setv2"><div class="sethead"><button class="setback" data-x="msheet">← Назад</button><h2>${t}</h2></div><section class="scard"><h3>🔥 Хардкор 🔞</h3><button class="setrow" data-a="mhard" aria-pressed="${k==='hard'}"><span class="si">🔥</span><span class="st">${k==='hard'?'Увімкнено':'Вимкнено'}<small>тисни, щоб змінити</small></span><span class="sw${k==='hard'?' on':''}"></span></button><p class="note">${k==='hard'?'Щотижня криза на 3 дні, рахунки на 25% дорожчі, кримінал і нічне місто. Тільки для 18+.':'Звичайна гра. Увімкни, якщо хочеш жорстке місто: кримінал, кризи, дорожчі рахунки (18+).'}</p></section><section class="scard"><h3>🌦 Погода</h3>${segA('mwx',WXO,c.season)}<p class="note">${wxNote(c.season)}</p></section>${k==='hard'?`<section class="scard"><h3>⚔️ Залізний режим</h3><button class="setrow" data-a="miron" aria-pressed="${!!c.iron}"><span class="si">⚔️</span><span class="st">${c.iron?'Увімкнено':'Вимкнено'}<small>тисни, щоб змінити</small></span><span class="sw${c.iron?' on':''}"></span></button><p class="note">Одне життя: без секретів і без збереження — вийшов, і гру не продовжиш.</p></section>`:''}<button class="btn btn-main" data-a="mgo">Далі: обрати героя →</button></div></div>`);}
+function v1Modes(){const L=lastCfg();return v1(`<div class="stephead"><span>Крок 1 з 3</span><h2>Як граємо?</h2></div>${L?`<button class="mlast" data-a="mlast"><span>🔁</span><div><b>Як минулого разу</b><small>${L.mode==='hard'?'Місяць · Хардкор':'Місяць'} · ${esc((WXO.find(x=>x[0]===((L.cfg||{}).season||'life'))||WXO[0])[1])} · ${esc((petList()[L.pet||0]||petList()[0])[3])}</small></div></button>`:''}<h3 class="msec">🙋 Сам</h3>
+ ${mcard('month','📅','Місяць','Повна історія: пари, вихідні, сесія, стипендія щопʼятниці',['👤 1','📅 4 тижні','💾 зберігається сама'],'','big','mode_month','👍 Основна гра')}
+ <h3 class="msec">👥 Разом <small>коротка гра: день або тиждень</small></h3><div class="mgrid">${mcard('hot','📱','На одному телефоні','передаєте телефон по колу',['👤 2–4','📅 день · тиждень','⏱ 5–30 хв'],'','tog','mode_hot')}${mcard('online','🌐','Онлайн з друзями','кожен зі свого телефона',['👤 2–4','📅 день · тиждень','⏱ 5–30 хв'],'','onl','mode_online')}</div>
  <button class="btn btn-ghost" data-a="tomenu">← Назад</button>`);}
 function v1Gate(){return v1(`<div class="stephead"><span>Крок 1 з 3</span><h2>🔞 Хардкор</h2></div><button class="mcard big hardc" disabled><span class="mci" style="background-image:url(${SRC('img/menu/mode_hard.webp')})"></span><b>🔥 Жорстке місто</b><small>Сварки, криміналка, нічні пригоди, лайка. Без війни.</small><span class="mchips"><i>🏚 ${HERO.t.gate} до 22:00</i><i>🚐 остання о 21:00</i><i>🚕 таксі ×2</i><i>💼 робота +40%</i></span></button>
  <button class="btn btn-main hgo" data-a="gate">Мені є 18 — граю</button><button class="btn btn-ghost" data-a="newgame">← Назад</button>`);}
@@ -2429,7 +2433,7 @@ function v1Album(){const all=albAll();const have=new Set(albGet());const n=all.f
  <div class="albtabs">${tabs}</div><div class="albhead">${nm.split(' ')[0]} <b>${nm.split(' ').slice(1).join(' ')}</b> — ${L.filter(x=>have.has(x.t)).length} з ${L.length}</div>
  <div class="albgrid">${L.map(x=>have.has(x.t)?`<div class="stk2"><span class="sim" style="background-image:url(${SRC(x.art||V1+'cover.webp')})"></span><span class="stt">${esc(x.t)}</span></div>`:`<div class="stk2 lock"><span class="sim">?</span><span class="stt">Ще не зібрано</span></div>`).join('')}</div></div>`);}
 function v1HotSetup(){const n=UI.hn||2;return v1(`<div class="stephead"><span>👥 Разом</span><h2>📱 На одному телефоні</h2></div><div class="seg pseg">${[2,3,4].map(x=>`<button data-a="hotn" data-k="${x}" aria-pressed="${x===n}">${x} гравці</button>`).join('')}</div>
- ${(()=>{const HH=hotHeroes(n);const U=heroUniq(n);return Array.from({length:n},(_,i)=>`<input class="v1inp" data-in="n${i}" placeholder="Гравець ${i+1}" maxlength="14" value="${esc((UI.hnames||[])[i]||'')}">${heroChips(HH[i],U?HH.filter((h,j)=>j!==i):[],'hhero',`data-i="${i}"`)}`).join('');})()}<button class="setrow famrow" data-a="famtog" aria-pressed="${!!UI.fam}"><span class="si">👨‍👩‍👧</span><span class="st">Сімейка<small>спільний гаманець, одна комуналка і одна мрія «всією сімʼєю на море»</small></span><span class="sw${UI.fam?' on':''}"></span></button><h3 class="msec">🌦 Погода</h3>${segA('hwx',WXO,(UI.hcfg||{}).season||'life')}<h3 class="msec">Режим</h3><div class="mgrid">${['fast','normal','month','hard'].map(k=>`<button class="mcard" data-a="hotgo" data-k="${k}"><span class="mci" style="background-image:url(${SRC('img/menu/mode_'+k+'.webp')})"></span><b>${esc(MODES[k].n)}</b><small>${k==='hard'?'тиждень · 18+':MODES[k].weeks+' '+(MODES[k].weeks===1?'тиждень':MODES[k].weeks<5?'тижні':'тижнів')}</small></button>`).join('')}</div><button class="btn btn-ghost" data-a="newgame">← Назад</button>`);}
+ ${(()=>{const HH=hotHeroes(n);const U=heroUniq(n);return Array.from({length:n},(_,i)=>`<input class="v1inp" data-in="n${i}" placeholder="Гравець ${i+1}" maxlength="14" value="${esc((UI.hnames||[])[i]||'')}">${heroChips(HH[i],U?HH.filter((h,j)=>j!==i):[],'hhero',`data-i="${i}"`)}`).join('');})()}<button class="setrow famrow" data-a="famtog" aria-pressed="${!!UI.fam}"><span class="si">👨‍👩‍👧</span><span class="st">Сімейка<small>спільний гаманець, одна комуналка і одна мрія «всією сімʼєю на море»</small></span><span class="sw${UI.fam?' on':''}"></span></button><h3 class="msec">🌦 Погода</h3>${segA('hwx',WXO,(UI.hcfg||{}).season||'life')}<h3 class="msec">Режим</h3><div class="mgrid">${['day','fast','hard'].map(k=>`<button class="mcard" data-a="hotgo" data-k="${k}"><span class="mci" style="background-image:url(${SRC('img/menu/mode_'+k+'.webp')})"></span><b>${PMN[k]}</b><small>${PMS[k]}</small></button>`).join('')}</div><button class="btn btn-ghost" data-a="newgame">← Назад</button>`);}
 function v1Online(){const nm=esc(ST('kr3-name',''));return v1(`<div class="stephead"><span>👥 Разом</span><h2>🌐 Онлайн з друзями</h2></div><button class="mcard big onl" disabled><span class="mci" style="background-image:url(${SRC('img/menu/mode_online.webp')})"></span><b>Кожен зі свого телефона</b><small>Один створює кімнату, інші заходять за кодом з 5 цифр. Потрібен інтернет.</small></button>
  <input class="v1inp" data-in="name" placeholder="Твоє імʼя" maxlength="14" value="${nm}"><button class="btn btn-main" data-a="hostmk">➕ Створити кімнату</button><input class="v1inp big" data-in="code" inputmode="numeric" maxlength="5" placeholder="Код: 5 цифр" value="${esc(ST('kr3-room',''))}"><button class="btn btn-choice" data-a="joingo">🔑 Увійти за кодом</button>${ROOM&&ROOM.err?`<p class="note red">${esc(ROOM.err)}</p>`:''}<button class="btn btn-ghost" data-a="newgame">← Назад</button>`);}
 
@@ -2502,8 +2506,8 @@ function frontClick(ds){const a=ds.a,k=ds.k;
   case 'howto':UI.menu='howto';UI.hw=0;render();window.scrollTo(0,0);return true;
   case 'hw':{const c=document.getElementById('howcar');const sl=c?c.querySelector('.hslide'):null;const cur=c&&sl?Math.round(c.scrollLeft/(sl.offsetWidth||1)):(UI.hw||0);UI.hw=Math.max(0,Math.min(4,cur+ +k));snd('swipe');if(c){const t=c.children[UI.hw];c.scrollTo({left:t.offsetLeft-c.firstElementChild.offsetLeft,behavior:'smooth'});[...c.children].forEach((x,j)=>x.classList.toggle('on',j===UI.hw));}return true;}
   case 'newgame':if(P)return false;G=null;UI.menu='modes';render();window.scrollTo(0,0);return true;
-  case 'mode':UI.mode=k;UI.daily=null;UI.cfg={season:'life',weeks:k==='hard'?1:null,iron:false};if(k==='hot'){UI.menu='hot';UI.hn=UI.hn||2;}else if(k==='online'){UI.menu='online';}else if(k==='normal'||k==='month'||k==='hard'){modeSheet();return true;}else UI.menu='hero';render();window.scrollTo(0,0);return true;
-  case 'mlast':{const L=lastCfg();if(!L)return true;UI.mode=L.mode;UI.cfg=L.cfg||{};UI.petSel=L.pet||0;UI.hero=HEROES[L.hero]?L.hero:'student';UI.daily=null;if(L.mode==='hard'){UI.menu='gate';render();return true;}return frontClick({a:'petgo'});}
+  case 'mode':UI.mode=k;UI.daily=null;UI.cfg={season:'life',weeks:k==='hard'?4:null,iron:false,hard:k==='hard'};if(k==='hot'){UI.menu='hot';UI.hn=UI.hn||2;}else if(k==='online'){UI.menu='online';}else if(k==='normal'||k==='month'||k==='hard'){modeSheet();return true;}else UI.menu='hero';render();window.scrollTo(0,0);return true;
+  case 'mlast':{const L=lastCfg();if(!L)return true;UI.mode=L.mode==='hard'?'hard':'month';UI.cfg=Object.assign({},L.cfg||{});if(UI.mode==='hard')UI.cfg.weeks=4;UI.petSel=L.pet||0;UI.hero=HEROES[L.hero]?L.hero:'student';UI.daily=null;if(L.mode==='hard'){UI.menu='gate';render();return true;}return frontClick({a:'petgo'});}
   case 'gate':UI.menu='hero';render();return true;
   case 'daily':UI.mode='fast';UI.daily=dayNo();UI.menu='hero';render();window.scrollTo(0,0);return true;
   case 'hsel':{const HL=heroList();UI.heroSel=((UI.heroSel||0)+(+k)+HL.length)%HL.length;render();return true;}
@@ -2517,6 +2521,7 @@ function frontClick(ds){const a=ds.a,k=ds.k;
   case 'hhw':case 'hhwx':case 'hhgo':return hhClick(ds);
   case 'bkexit':ovClose('cfm');if(P){fire({a:'pexit'});return true;}G=null;UI.menu='title';anthemStop();ambStop();render();return true;
   case 'mw':UI.cfg.weeks=+k;modeSheet();return true;
+  case 'mhard':UI.mode=UI.mode==='hard'?'month':'hard';UI.cfg.weeks=UI.mode==='hard'?4:null;UI.cfg.hard=UI.mode==='hard';if(UI.mode!=='hard')UI.cfg.iron=false;modeSheet();return true;
   case 'mwx':UI.cfg.season=k;modeSheet();return true;
   case 'miron':UI.cfg.iron=!UI.cfg.iron;modeSheet();return true;
   case 'mgo':ovClose('msheet');UI.menu=UI.mode==='hard'?'gate':'hero';render();window.scrollTo(0,0);return true;
@@ -2530,8 +2535,8 @@ function frontAfter(){if(G||P||(UI.menu&&UI.menu!=='title'))bkGuard();try{phaseS
 // ---------- хардкор у грі з друзями: тривалість + погода + 18+ ----------
 function wkLbl(w){return w===4?'місяць':w===2?'2 тижні':'тиждень';}
 function modeLbl(m,w,s,f){m=m||'fast';return esc(MODES[m].n)+(m==='hard'?' · '+wkLbl(w||1):'')+' · '+esc((WXO.find(x=>x[0]===(s||'life'))||WXO[0])[1])+(f?' · 👨‍👩‍👧 Сімейка':'');}
-function hardSheet(ctx){UI.hh=UI.hh||{weeks:1,season:'life'};UI.hh.ctx=ctx;const c=UI.hh;
- ovShow('msheet',`<div id="setov" style="display:flex"><div class="setbox setv2"><div class="sethead"><button class="setback" data-x="msheet">← Назад</button><h2>🔥 Хардкор 🔞</h2></div><section class="scard"><h3>⏳ Скільки грати?</h3>${segA('hhw',[[1,'Тиждень'],[2,'2 тижні'],[4,'Місяць']],c.weeks)}<p class="note">Щотижня криза на 3 дні, рахунки на 25% дорожчі. Кожен другий не доживає.</p></section><section class="scard"><h3>🌦 Погода</h3>${segA('hhwx',WXO,c.season)}<p class="note">${wxNote(c.season)}</p></section><section class="scard"><h3>🔞 Тільки для дорослих</h3><p class="note">Сварки, криміналка, нічне місто, лайка. Без війни. ${ctx==='room'?'Ведучий підтверджує, що всім гравцям є 18.':'Підтверди, що всім гравцям є 18.'}</p></section><button class="btn btn-main hgo" data-a="hhgo">${ctx==='room'?'Усім є 18 — обрати хардкор':'Усім є 18 — граємо'}</button></div></div>`);}
+function hardSheet(ctx){UI.hh=UI.hh||{weeks:1,season:'life'};UI.hh.ctx=ctx;UI.hh.weeks=1;const c=UI.hh;
+ ovShow('msheet',`<div id="setov" style="display:flex"><div class="setbox setv2"><div class="sethead"><button class="setback" data-x="msheet">← Назад</button><h2>🔥 Хардкор 🔞</h2></div><section class="scard"><h3>⏳ Тиждень</h3><p class="note">Щотижня криза на 3 дні, рахунки на 25% дорожчі. Кожен другий не доживає.</p></section><section class="scard"><h3>🌦 Погода</h3>${segA('hhwx',WXO,c.season)}<p class="note">${wxNote(c.season)}</p></section><section class="scard"><h3>🔞 Тільки для дорослих</h3><p class="note">Сварки, криміналка, нічне місто, лайка. Без війни. ${ctx==='room'?'Ведучий підтверджує, що всім гравцям є 18.':'Підтверди, що всім гравцям є 18.'}</p></section><button class="btn btn-main hgo" data-a="hhgo">${ctx==='room'?'Усім є 18 — обрати хардкор':'Усім є 18 — граємо'}</button></div></div>`);}
 function hhClick(ds){const a=ds.a,k=ds.k;
  if(a==='hhw'){UI.hh.weeks=+k;hardSheet(UI.hh.ctx);return true;}
  if(a==='hhwx'){UI.hh.season=k;hardSheet(UI.hh.ctx);return true;}
@@ -2544,7 +2549,7 @@ function v1Room(){const R=ROOM,host=R.role==='host',m=R.mode||'fast';const st=R.
  const wk=k=>k==='hard'?(m==='hard'?wkLbl(R.weeks||1)+' · 18+':'тиждень · 2 тижні · місяць · 18+'):MODES[k].weeks+' '+(MODES[k].weeks===1?'тиждень':MODES[k].weeks<5?'тижні':'тижнів');
  return v1(`<div class="stephead"><span>👥 Разом · онлайн</span><h2>🌐 Кімната</h2></div><div class="roomcode"><small>${host?'Скажи друзям цей код':'Код кімнати'}</small><b>${R.code||''}</b><span>${st}${R.err?' · '+esc(R.err):''}</span></div>
  <section class="scard rseats"><h3>👥 Гравці (${(R.seats||[]).length}/4)</h3>${(R.seats||[]).map((s,i)=>`<div class="rseat"><span>👤 ${esc(s.name)}${heroList().length>1?` · ${esc(heroNm(s.hero))}`:''}</span>${i===0?'<i>ведучий</i>':''}${s.dev===MYDEV?'<i class="me">ти</i>':''}</div>`).join('')||'<p class="note rnote">Підключаємось…</p>'}${(()=>{const me=(R.seats||[]).find(s=>s.dev===MYDEV);if(!me||heroList().length<2)return '';return '<h4 class="psec">🎭 Твій герой</h4>'+heroChips(me.hero,heroUniq(R.seats.length)?R.seats.filter(s=>s!==me).map(s=>s.hero):[],'rhero');})()}</section>
- ${host?`<h3 class="msec">Режим</h3><div class="mgrid">${['fast','normal','month','hard'].map(k=>`<button class="mcard${k==='hard'?' hardc':''}${m===k?' sel':''}" data-a="hostmode" data-k="${k}" aria-pressed="${m===k}"><span class="mci" style="background-image:url(${SRC('img/menu/mode_'+k+'.webp')})"></span>${m===k?'<em class="mbadge">✔ Обрано</em>':''}<b>${esc(MODES[k].n)}</b><small>${wk(k)}</small></button>`).join('')}</div>
+ ${host?`<h3 class="msec">Режим</h3><div class="mgrid">${['day','fast','hard'].map(k=>`<button class="mcard${k==='hard'?' hardc':''}${m===k?' sel':''}" data-a="hostmode" data-k="${k}" aria-pressed="${m===k}"><span class="mci" style="background-image:url(${SRC('img/menu/mode_'+k+'.webp')})"></span>${m===k?'<em class="mbadge">✔ Обрано</em>':''}<b>${PMN[k]}</b><small>${PMS[k]}</small></button>`).join('')}</div>
  <h3 class="msec">🌦 Погода</h3>${segA('hostwx',WXO,R.season||'life')}<p class="note rnote">${wxNote(R.season||'life')}</p>
  <button class="setrow famrow" data-a="hostfam" aria-pressed="${!!R.family}"><span class="si">👨‍👩‍👧</span><span class="st">Сімейка<small>спільний гаманець, одна комуналка і одна мрія «всією сімʼєю на море»</small></span><span class="sw${R.family?' on':''}"></span></button>
  <div class="rsum">🎮 ${modeLbl(m,R.weeks,R.season,R.family)}</div>
@@ -2729,6 +2734,7 @@ function v1Evening(){const c=pobutCost();const s=G.day0;const pets=G.pet?` + к�
 function v1Payday(){const p=G.pay;const last=G.payLast;
  let b=`<p style="font-size:18px">Стипендія: <b>+${p.z} грн</b>${p.z>HERO.zp?' (з надбавкою)':''}.${G.payDebt?` Віддав Дімі ${G.payDebt} грн.`:''} Тепер ${G.money} грн${G.jar?` і ${G.jar} у банці`:''}.</p>`;
  if(last)b+=G.dreamOk?`<p>🎉 Мрія «${esc(G.dream.t)}» — твоя!</p>`:`<p>На мрію «${esc(G.dream.t)}» не вистачило ${G.dream.cost-G.money} грн.</p>`;
+ if(!last)b+=wkSummaryHTML();
  return gl(sayHTML(sLine('pay',true))+poster(SI('payday'),`${DOW[dow()]}, вечір`,HERO.t.payDay,b+`<button class="btn btn-main" data-a="afterpay">${last?'Чим усе скінчилось?':'Далі'}</button>`));}
 function v1End(){const e=G.ended;const ok=G.rel.st_oksana;const H=G.hist.slice(-29);const s=statsGet();
  const endImg=SRC(endPath(e.k));const no=ENDN.findIndex(x=>x[0]===e.k)+1;
@@ -3270,6 +3276,16 @@ function c34EarnData(){const C=D_student.chains;if(C.c34_weed)return;
 function borschNote(){return c34On()&&(G.borsch||0)>0?`<p class="note">🍲 Борщ ще на ${G.borsch} ${G.borsch===1?'вечір':'вечори'}: вечеря по 70 грн.</p>`:'';}
 
 c34EarnData();
+// ===================== Кривий Ріг 3.5 · підсумок тижня =====================
+function wkSnapTake(){if(!G||!G.days)return;const w=Math.floor(G.day/5);if(G.wkSnapW===w&&G.wkSnap)return;G.wkSnapW=w;const R={};DP.order.forEach(k=>{if(G.rel[k])R[k]=G.rel[k].r;});G.wkSnap={m:G.money,rel:R};}
+function wkSummaryHTML(){if(!G||G.days<10)return '';const w=Math.floor(G.day/5),W=Math.round(G.days/5),S=G.wkSnap||{m:G.money,rel:{}};
+ const dm=G.money-S.m;let rows=`<li><span>💰 Гроші</span><b>${G.money} грн <small class="${dm>=0?'up':'dn'}">${dm>=0?'+':''}${dm}</small></b></li>`;
+ if(typeof c34On==='function'&&c34On()){const av=avgGr(w);const n=u34().jr.filter(x=>Math.floor(x.day/5)===w&&x.st==='н').length;
+  rows+=`<li><span>📒 Оцінки за тиждень</span><b>${av==null?'—':av.toFixed(1)}</b></li><li><span>📕 «н» за тиждень</span><b>${n}</b></li>`;}
+ const ch=DP.order.filter(k=>G.rel[k]&&S.rel[k]!=null&&G.rel[k].r!==S.rel[k]).map(k=>`${esc(PN(k).split(' ')[0])} ${G.rel[k].r>S.rel[k]?'⬆':'⬇'}`);
+ if(ch.length)rows+=`<li><span>👥 Стосунки</span><b>${ch.join(' · ')}</b></li>`;
+ return `<section class="wksum"><h3>📊 Тиждень ${w+1} з ${W}</h3><ul>${rows}</ul><p class="note">💾 Гру збережено. Можна закрити й продовжити пізніше з того самого місця.</p></section>`;}
+
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))snd('click');},true);
 
 })();</script><script>if('serviceWorker' in navigator&&!/claude/.test(location.host)&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script></body></html>
