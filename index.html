@@ -1452,9 +1452,9 @@ HERO.intro=function(){return [{img:'img/menu/city_morning.webp',t:'Кривий 
  {img:'img/student/ok_coffee.webp',t:'Але ти не сам.',x:'Мама, Діма, тьотя Валя… і староста Оксана, яка чомусь завжди поруч.'},
  {img:'img/menu/city_evening.webp',t:'Виживи до стипендії.',x:'Кожен вибір — гроші, нерви і щастя. Головне — не здатися.',last:1}];}
 // з game_v1.js
-HERO.endTitle=function(){const k=G.ended.k;return {end1:'Мрія здійснилась!',end8:'Мрія — і ще й гроші лишились',end2:'Відмінник на всю кафедру',end3:'Мамин борщ рятує',end4:'Своя копійка',end5:'Азарт — його друге імʼя',end6:'Дожив, але ледь-ледь',end7:'Щасливий студент',end9:'Борги до стипендії',end10:'Тихе студентське життя',end11:'Місто перемогло. Йому все рівно'}[k]||'Підсумки';}
+HERO.endTitle=function(){const k=G.ended.k;return {end1:'Мрія здійснилась!',end8:'Мрія — і ще й гроші лишились',end2:'Відмінник на всю кафедру',end3:'Мамин борщ рятує',end4:'Своя копійка',end5:'Азарт — його друге імʼя',end6:'Дожив, але ледь-ледь',end7:'Щасливий студент',end9:'Борги до стипендії',end10:'Тихе студентське життя',end11:'Місто перемогло. Йому все рівно',end12:'Відрахований',end13:'За ґратами'}[k]||'Підсумки';}
 // з game_v1.js
-HERO.endHeadline=function(){const k=G.ended.k;return {end1:`Студент купив мрію: «${G.dream.t}». Сусіди в шоці`,end8:'Студент здійснив мрію і ще й заощадив — учені розводять руками',end2:'Петро Іванович назвав студента найкращим на курсі',end3:'Студента бачили на автостанції з торбою маминих пиріжків',end4:'Ринок, центр і гаражі: студент заробляє більше за декана',end5:'Студент ризикував увесь тиждень — і досі живий',end6:'Студент дожив до стипендії на останніх нервах',end7:'Найщасливіший студент Кривого Рогу живе в гуртожитку',end9:'Студент винен усім — і все одно усміхається',end10:'У гуртожитку все рівно: студент дожив до стипендії',end11:'Нерви студента не витримали. Місто — все рівно'}[k]||'Все рівно';}
+HERO.endHeadline=function(){const k=G.ended.k;return {end1:`Студент купив мрію: «${G.dream.t}». Сусіди в шоці`,end8:'Студент здійснив мрію і ще й заощадив — учені розводять руками',end2:'Петро Іванович назвав студента найкращим на курсі',end3:'Студента бачили на автостанції з торбою маминих пиріжків',end4:'Ринок, центр і гаражі: студент заробляє більше за декана',end5:'Студент ризикував увесь тиждень — і досі живий',end6:'Студент дожив до стипендії на останніх нервах',end7:'Найщасливіший студент Кривого Рогу живе в гуртожитку',end9:'Студент винен усім — і все одно усміхається',end10:'У гуртожитку все рівно: студент дожив до стипендії',end11:'Нерви студента не витримали. Місто — все рівно',end12:'Студента відрахували за прогули: «Наступного року спробую ще»',end13:'Студент возив «посилки» для незнайомців. Тепер його возять на допити'}[k]||'Все рівно';}
 // з game_v1.js
 HERO.endStory=function(){const r=[];r.push(`${HERO.t.whoCap} прожив ${G.mode==='day'?'один день':G.day+1+' днів'}${G.momTrips?`, ${G.momTrips} раз(и) їздив до мами`:''}.`);if(G.work)r.push(`Підробітками заробив ${G.work} грн.`);if(G.late)r.push(`${G.late} раз(и) повертався після ${HERO.t.gateGen}.`);if(G.session)r.push(G.session==='ok'?'Сесію здав: Петро Іванович підписав залікову.':'Сесію не закрив: хвости на наступний семестр.');r.push(G.pet?`Удома його чекав ${PETIC[G.pet]}.`:'Удома його чекала тиша.');return r.join(' ');}
 // з people.js
@@ -1550,7 +1550,7 @@ function momRoad(k){const d=k==='bus'?{m:-40}:{m:-15,n:-1};add(d);G.momTrip=0;G.
 function skipPars(){G.skip=true;G.planOk=false;G.ev=null;G.clock=540;G.slot=1;try{c34Skip();}catch(x){}toMap();logp('🚶 Прогуляв пари: ввечері −2 нерви');try{c34ExpelCheck();}catch(x){}}
 
 // ---------- вибір у картці ----------
-function choose(i,forced){const e=G.ev;if(!e)return;let c=i===-1?{l:'Нічого не робити',r:'Іноді краще просто пройти повз.'}:e.c[i];if(!c)return;
+function choose(i,forced){const e=G.ev;if(!e)return;let c=i===-1?{l:'Нічого не робити',r:'Іноді краще просто пройти повз.'}:e.c[i];if(!c)return;try{if(c.ch==='friendback'&&(c.m||0)<0)achGet('lender');}catch(x){}
  if(c.risk&&forced===undefined&&/тіка|втек/i.test(c.l)&&!lethal(c)&&canMg()){startMg('run',{ci:i});return;}let d={m:c.m||0,n:c.n||0,h:c.h||0},r=c.r||'',fail=false;
  let ro=null;G._rk=null;if(c.risk){const ok=forced!==undefined?forced:rnd()<c.risk.p;G._rk=ok;G.risk[ok?'w':'l']++;const o=ok?c.risk.win:c.risk.lose;ro=o;d={m:d.m+(o.m||0),n:d.n+(o.n||0),h:d.h+(o.h||0)};r=(forced!==undefined?(ok?'🏃 Втік! ':'🏃 Не втік. '):ok?'🎲 Пощастило! ':'🎲 Не пощастило. ')+(o.r||'');if(o.failPlan)fail=true;if(o.ch)queueChain(o.ch,o.in||1);if(!ok&&(o.n||0)<=-50){G.deathR=o.r;G.res={kind:e.kind,t:e.t,art:e.art,r:'🎲 Не пощастило. '+o.r,d:{},dead:1};G.phase='result';G.ev=null;return;}}
  if(c.ch)queueChain(c.ch,c.in||1);
@@ -1600,7 +1600,7 @@ function maybeSituation(kind){if(G.sit.d!==G.day){G.sit={d:G.day,n:0};}
  const N=P.filter(x=>x.need);const e=N.length&&rnd()<0.5?pick(N):pick(P);G.seen[e.t]=1;G.sit.n++;setEv(e,'sit',kind==='here'?'⚡ Поки ти тут…':'⚡ Між справами · дію не забирає');return true;}
 function hardFx(o){return o?Object.assign({},o):o;}
 function hardC(c){const x=hardFx(c);if(c.risk)x.risk=Object.assign({},c.risk,{win:hardFx(c.risk.win),lose:hardFx(c.risk.lose)});return x;}
-function setEv(e,kind,chip){try{albAdd(e.t);}catch(x){}if(e.tr)e=Object.assign({},e,{c:e.c.map(c=>(c.m||0)<0?Object.assign({},c,{m:r10(c.m/2)}):c)});const C0=e.c.filter(c=>needOk(c.need));const C=G.hard&&(kind==='sit'||kind==='hardact')?C0.map(hardC):C0;G.ev={kind,chip,t:e.t,x:e.x,art:petArt(e.art?HERO.img+e.art+'.webp':artFor(e.t)),img:e.img,c:C};try{camAdd(G.ev.art);}catch(x){}G.phase='card';try{if(HERO.id==='student'&&!P&&String(e.art||'')==='ok_together'&&!G.v05){G.v05=1;setTimeout(()=>vidSeq([{k:'v05_oksana',hold:300}]),250);}}catch(x){}}
+function setEv(e,kind,chip){try{albAdd(e.t);}catch(x){}if(e.tr)e=Object.assign({},e,{c:e.c.map(c=>(c.m||0)<0?Object.assign({},c,{m:r10(c.m/2)}):c)});const C0=e.c.filter(c=>needOk(c.need));const C=G.hard&&(kind==='sit'||kind==='hardact')?C0.map(hardC):C0;G.ev={kind,chip,t:e.t,x:e.x,art:petArt(e.art?HERO.img+e.art+'.webp':artFor(e.t)),img:e.img,c:C};try{camAdd(G.ev.art);}catch(x){}G.phase='card';try{if(/повернув борг|Борг за розпискою/.test(e.t||''))achGet('collector');if(/просить позичити/.test(e.t||''))G.lendAsk=G.dk;}catch(x){}try{if(HERO.id==='student'&&!P&&String(e.art||'')==='ok_together'&&!G.v05){G.v05=1;setTimeout(()=>vidSeq([{k:'v05_oksana',hold:300}]),250);}}catch(x){}}
 function queueChain(id,inDays){G.queue.push({id,day:G.day+(inDays||1)});}
 // породистий улюбленець — свої картинки
 function petArt(p){if(!p||!G||!G.petPure||!D.artPure)return p;for(const k in D.artPure)if(p===HERO.img+k+'.webp')return HERO.img+D.artPure[k]+'.webp';return p;}
@@ -2624,7 +2624,7 @@ function rescue(){try{UI.sheet=null;UI.road=null;UI.phone=null;if(G.phase==='car
 // 🔔 звуки фаз дня і нових повідомлень (як у 1.97)
 let _lastPh=null,_lastUn=0;
 function phaseSounds(){if(!G){_lastPh=null;return;}const ph=G.phase;if(ph!==_lastPh){if(_lastPh){if(ph==='morning')snd('day');else if(ph==='payday')snd('pay');else if(ph==='end')snd(G.ended&&G.ended.k==='end11'?'sad':'ach');else if(ph==='result'&&G.res&&G.res.d){if(G.res.d.m>0)snd('coin');else if(G.res.d.m<0||G.res.d.n<0)snd('loss');}}_lastPh=ph;}
- const un=G.ph?G.ph.unread:0;if(un>_lastUn)snd('msg');_lastUn=un;}
+ const un=G.ph?G.ph.unread:0;if(un>_lastUn){snd('msg');try{if(SET.snd()&&navigator.vibrate)navigator.vibrate([30,60,30]);}catch(x){}}_lastUn=un;}
 
 // ===================== Кривий Ріг 3.0 · ігрові екрани й телефон у вигляді 1.97 =====================
 // + світ 1.97: справжній календар, погода, пори року, карта тижня, «Місто сьогодні», газета з фото
@@ -2996,7 +2996,7 @@ function helpShow(k){const t=D7.help[k];if(!t)return;ovShow('qhelp',`<div class=
 function achList(){try{return JSON.parse(ST('kr3-ach2','[]'));}catch(e){return [];}}
 function achGet(k){if(!G||P&&!P.online&&false)return;const a=D7.ach.find(x=>x.k===k);if(!a)return;const L=achList();(G.achG=G.achG||[]);if(G.achG.includes(k))return;G.achG.push(k);if(!L.includes(k)){L.push(k);STS('kr3-ach2',JSON.stringify(L));achPop(a.t);(G.newAch=G.newAch||[]).push(a.t);}}
 function achPop(t){try{snd('ach');const d=document.createElement('div');d.className='v1';d.innerHTML=`<div class="achpop">🏆 Досягнення: ${esc(t)}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2800);}catch(e){}}
-function achEnd(){if(!G)return;const E=G.ended&&G.ended.k;const alive=E&&!['end11','end12','end13'].includes(E);if(alive)achGet('s_'+HERO.id);if(G.dreamOk)achGet('dream');if(G.dreamOk&&G.happy>=8)achGet('legend');if(alive&&!G.usedBus)achGet('nobus');if(alive&&!G.secretUsed&&!(G.jar>0))achGet('nosecret');if(E==='end11')achGet('collector');if(alive&&G.days>=20)achGet('month');if(alive&&G.hard)achGet('hard');}
+function achEnd(){if(!G)return;const E=G.ended&&G.ended.k;const alive=E&&!['end11','end12','end13'].includes(E);if(alive)achGet('s_'+HERO.id);if(G.dreamOk)achGet('dream');if(G.dreamOk&&G.happy>=8)achGet('legend');if(alive&&!G.usedBus)achGet('nobus');if(alive&&!G.secretUsed&&!(G.jar>0))achGet('nosecret');if(alive&&G.days>=20)achGet('month');if(alive&&G.hard)achGet('hard');}
 // ---------- 👨‍👩‍👧 Сімейка: спільний гаманець і одна мрія ----------
 function famSync(){if(!P||!P.family)return;if(G&&P.pl[P.cur]&&P.pl[P.cur].G===G)P.money=G.money;P.pl.forEach(p=>{p.G.money=P.money;});}
 
