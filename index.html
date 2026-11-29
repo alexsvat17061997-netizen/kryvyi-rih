@@ -1178,6 +1178,38 @@ html,body{overflow-x:hidden}
 .phz img{max-width:100%;max-height:78%;border-radius:12px}
 .phz button{background:#fff;color:#222;border:0;border-radius:20px;padding:8px 18px;font-weight:600}
 .msec small{display:block;font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
+.vov{position:fixed;inset:0;z-index:9000;background:#0b0a12;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
+.vov.out{opacity:0}.vblur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45);transform:scale(1.1)}
+.vbox{position:relative;width:100%;max-width:900px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 0 env(safe-area-inset-bottom,0)}
+.vbox video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.vcap{min-height:3.2em;padding:0 22px;text-align:center;color:#fff;font:600 18px/1.4 var(--font,system-ui);opacity:0;transform:translateY(8px);transition:all .6s}
+.vcap.on{opacity:1;transform:none}
+.vskip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:8px 14px;font-weight:600;z-index:2}
+.vsnd{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#fff;color:#111;border:0;border-radius:22px;padding:10px 18px;font-weight:700;z-index:2}
+.lockscr{padding:0}.lock{position:relative;min-height:calc(100vh - 120px);display:flex;flex-direction:column;gap:10px;padding:18px 12px 96px;background:linear-gradient(180deg,rgba(10,8,25,.15),rgba(10,8,25,.75) 55%,rgba(10,8,25,.92)),var(--wp) center top/cover no-repeat;border-radius:18px;margin:6px 8px 0}
+.lk-top{text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);padding:6px 0 4px}
+.lk-time{font:200 64px/1 var(--font,system-ui);letter-spacing:1px}.lk-date{font-size:15px;font-weight:600;margin-top:4px}
+.lk-list{display:flex;flex-direction:column;gap:8px}
+.lk-n{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;color:#fff}
+button.lk-n{cursor:pointer}.lk-ic{flex:0 0 36px;height:36px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
+.lk-ic img{width:100%;height:100%;object-fit:cover}.lk-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lk-b b{font-size:14px}.lk-b small{font-size:13.5px;line-height:1.35;opacity:.92}
+.lk-b i{font-style:normal;opacity:.85}.lk-n time{font-size:12px;opacity:.7;white-space:nowrap}
+.lk-pay{align-self:flex-start;margin-top:6px;border:0;border-radius:10px;padding:6px 14px;font-weight:700;background:#ffd166;color:#222}.lk-pay:disabled{opacity:.6}
+.lk-bill{border-color:rgba(255,209,102,.6)}
+.lk-go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin-top:auto;padding-top:8px}
+.lock .say{margin:0}
+.nw{display:flex;flex-direction:column;min-height:calc(100vh - 20px);background:#0e1621;color:#e9eef4}
+.nw-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#17212b;border-bottom:1px solid rgba(255,255,255,.06)}
+.nw-h b{display:block;font-size:15px}.nw-h small{font-size:12px;opacity:.6}.nw-back{background:none;border:0;color:#6ab2f2;font-size:30px;line-height:1;padding:0 6px}
+.nw-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f59f2f,#e0582a);display:flex;align-items:center;justify-content:center;font-size:20px}
+.nw-list{flex:1;display:flex;flex-direction:column;gap:10px;padding:10px 10px 90px}
+.nw-pin{display:flex;gap:10px;align-items:center;background:#17212b;border-radius:12px;padding:8px;border-left:3px solid #6ab2f2}.nw-pin img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.nw-pin small{color:#6ab2f2;font-size:12px}.nw-pin b{display:block}.nw-pin p{margin:2px 0 0;font-size:13px;opacity:.85}
+.nw-day{align-self:center;background:rgba(0,0,0,.35);border-radius:12px;padding:3px 10px;font-size:12px;opacity:.8}
+.nw-p{max-width:92%;background:#182533;border-radius:14px 14px 14px 4px;overflow:hidden}.nw-p img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.nw-b{padding:8px 10px 6px;font-size:14.5px;line-height:1.4}.nw-b b{display:block;margin-bottom:2px}.nw-b p{margin:2px 0}.nw-b time{display:block;text-align:right;font-size:11px;opacity:.5;margin-top:2px}
+.nw-fx{margin-top:8px;padding:8px;border-radius:10px;background:rgba(106,178,242,.12);border-left:3px solid #6ab2f2}.nw-fx p{margin:2px 0;font-size:13.5px}
+.nw .lk-go{padding:0 10px}
 .wksum{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .wksum h3{margin:0 0 6px;font-size:16px}.wksum ul{list-style:none;margin:0;padding:0}.wksum li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
 .wksum li:last-child{border:0}.wksum small.up{color:#7bd88f}.wksum small.dn{color:#ff8a80}.wksum .note{margin:6px 0 0;font-size:13px}
@@ -1473,7 +1505,7 @@ function newGame(mode,pet,opt){opt=opt||{};G=null;setHero(opt.hero||'student');N
   dream:{t:dr.t,cost:M.hard&&dr.h&&dr.h[M.weeks]!=null?dr.h[M.weeks]:dr.c&&dr.c[M.weeks]!=null?dr.c[M.weeks]:M.dreamBase+(dr.extra||0),art:dr.art||null},course:0,courseW:-1,forma:0,
   sit:{d:-1,n:0},seen:{},queue:[],log:[],ev:null,res:null,plan:null,skip:false,
   day0:null,home:null,late:0,rest:-99,stats:{earn:0,spend:0},weekly:{},ended:null,wk:0,hard:!!M.hard,hist:[HERO.money],risk:{w:0,l:0},work:0,momTrips:0,petPure:!!opt.pure,daily:opt.daily||null,rs:NEXT_SEED,optSeason:opt.season||'life',iron:!!opt.iron,bills:[]};NEXT_SEED=null;
- initPeople();if(!P)loadRel();DP.order.forEach(k=>{G.rel[k].gm=G.rel[k].r;});worldInit();endBonuses();startDay();save();}
+ initPeople();if(!P)loadRel();DP.order.forEach(k=>{G.rel[k].gm=G.rel[k].r;});worldInit();endBonuses();try{if(!P&&HERO.id==='student')G.known={st_mom:1,st_dima:1,st_valya:1};}catch(x){}startDay();try{firstDay35();}catch(x){}save();}
 // стосунки й історії зберігаються між іграми
 function relKey(){return HERO.id==='student'?'kr3-rel':'kr3-rel-'+HERO.id;}
 function loadRel(){try{const s=JSON.parse(localStorage.getItem(relKey())||'null');if(!s)return;DP.order.forEach(k=>{if(s[k]){G.rel[k].r=s[k].r;G.rel[k].s=s[k].s;G.rel[k].mx=s[k].mx;}});}catch(e){}}
@@ -1543,7 +1575,7 @@ function next(){if(G.res&&G.res.dead){finish('dead');save();return;}if(G.mgNext)
  else if(k==='sit'){G.clock+=30;toMap();}
  else toMap();
  save();}
-function toMap(){if(G.slot>=3){goHomePhase();return;}if(G.slot===2)G.clock=Math.max(G.clock,1080);
+function toMap(){try{if(G.known&&!G.known.st_oksana&&!G.wk)firstPair35();}catch(x){}if(G.slot>=3){goHomePhase();return;}if(G.slot===2)G.clock=Math.max(G.clock,1080);
  if(G.hard&&G.nerves>3&&G.hT!==G.dk&&!G.wk&&!(G.ev&&G.ev.kind==='sit')&&rnd()<((crisisNow()||{}).k==='crime'?0.5:0.3)){const P=D.hard.filter(e=>(e.loc===G.pos||e.loc==='any')&&!G.seen[e.t]);if(P.length){const e=pick(P);G.seen[e.t]=1;G.hT=G.dk;setEv(e,'hardact','🔥 Місто втрутилось · ця дія зайнята');return;}}
  G.phase='map';tryInbound();}
 
@@ -1714,7 +1746,7 @@ function rel(k,x,whole){const o=G.rel[k];const was=o.r;
  if(o.r>was){toastLater(`${PIC[k][0]} ${PN1(k)}: ${tierName(k)}`);if(HERO.id==='student'&&k==='st_dima'&&o.r>=3&&!G.secretFound){G.secretFound=1;msg(k,'Бро, є тема 🤫 Курʼєрка шукає людину на одну нічну доставку: 300 грн одразу. На карті тисни «🔐 Секрет». Тільки нікому!',null,true);}const T=DP.tup&&DP.tup[k];const t=T&&T[Math.min(T.length-1,TI(o.r))];if(t&&TI(o.r)>TI(was))msg(k,t,null,true);}
  else if(o.r<was){toastLater(`💔 ${PN1(k)} ${k==='st_dima'||k==='st_petro'?'образився':'образилась'}`);const sc='sorry_'+k;if(D.chains&&D.chains[sc]&&!G.queue.some(q=>q.id===sc))queueChain(sc,1);}}
 // ---------- повідомлення ----------
-function msg(f,t,o,force){const P=G.ph;const m={id:++P.nid,f,t:greet(t),o:o||null,d:G.day,dk:G.dk,st:o?'new':'read',me:false};P.m.push(m);if(P.m.length>200)P.m.splice(0,P.m.length-200);if(!force||o)P.unread++;else P.unread++;return m;}
+function msg(f,t,o,force){if(G.known&&!G.known[f])return {id:0,f,t,o:o||null,st:'read',me:false,dummy:1};const P=G.ph;const m={id:++P.nid,f,t:greet(t),o:o||null,d:G.day,dk:G.dk,st:o?'new':'read',me:false};P.m.push(m);if(P.m.length>200)P.m.splice(0,P.m.length-200);if(!force||o)P.unread++;else P.unread++;return m;}
 function greet(t){const h=G.clock/60;const g=h<11?['Доброго ранку','доброго ранку']:h<17?['Доброго дня','доброго дня']:['Добрий вечір','добрий вечір'];return String(t).replace(/Добр(ий вечір|ого дня|ого ранку)/g,g[0]).replace(/добр(ий вечір|ого дня|ого ранку)/g,g[1]);}
 function me(f,t){G.ph.m.push({id:++G.ph.nid,f,t:greet(t),me:true,d:G.day});}
 // не більше 2 «самих» повідомлень на день, по одному між діями, у перший день — тиша, без повторів
@@ -1723,7 +1755,7 @@ function spendIn(){G.ph.inN++;G.ph.inS=G.slot;}
 function inbound(f,t,o,key){const k=key||(f+'|'+t);if(G.ph.seen[k]||!canInbound())return false;G.ph.seen[k]=1;spendIn();msg(f,t,o);return true;}
 // що може написати людина сама
 // люди самі кличуть на свою наступну зустріч (Оксану кличе гравець): до двох запрошень на день, по одному між діями
-function storyInbound(){if(!G||G.phase==='end')return false;const P=G.ph;if(P.stD!==G.dk){P.stD=G.dk;P.stN=0;P.stS=-1;}if(P.stN>=2||P.stS===G.slot)return false;
+function storyInbound(){if(!G||G.phase==='end')return false;if(G.v35&&G.dk<2)return false;const P=G.ph;if(P.stD!==G.dk){P.stD=G.dk;P.stN=0;P.stS=-1;}if(P.stN>=2||P.stS===G.slot)return false;
  const R=DP.order.filter(k=>k!=='st_oksana'&&storyNext(k)&&G.rel[k].invDk!==G.dk&&!P.m.some(m=>m.f===k&&m.st==='new'));if(!R.length||rnd()>0.6)return false;
  const R2=R.filter(k=>{const pr=P.m.filter(m=>m.f===k&&m.inv&&m.inv.s===G.rel[k].s);return !pr.length||G.dk-(pr[pr.length-1].dk||0)>=2;});if(!R2.length)return false;const k=pick(R2);const s=G.rel[k].s;const st=DP.stories[k][s];G.rel[k].invDk=G.dk;P.stN++;P.stS=G.slot;const nPr=P.m.filter(m=>m.f===k&&m.inv&&m.inv.s===s).length;const RE={st_petro:['Я досі чекаю вас на розмову.','Востаннє нагадую.'],st_mom:['Синку, я знову про своє.','Ну то як, синку?'],st_dima:['Бро, я знову про те саме.','Ну що, надумав?'],st_valya:['Я знову питаю.','Ну?']};const qt=nPr&&RE[k]?RE[k][Math.min(nPr-1,RE[k].length-1)]+' '+st.q:st.q;const m=msg(k,qt,[st.yes,st.no]);m.inv={k,s,ib:1};return true;}
 function tryInbound(){if(storyInbound())return;if(!canInbound()||rnd()>0.5)return;
@@ -2470,7 +2502,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const sc=document.querySelector('#setovw .setbox');const y=sc?sc.scrollTop:0;ovShow('setov',settingsHTML());const s2=document.querySelector('#setovw .setbox');if(s2)s2.scrollTop=y;render();},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.v1[id$="w"] [data-x]');if(!b)return;e.stopPropagation();ovClose(b.dataset.x);},true);
 // 🎬 вступ (як у 1.97)
-function introShow(){if(document.getElementById('introov'))return;const L=HERO.intro();let i=0,tm=null;
+function introShow(){if(HERO.id==='student'){introVid();return;}if(document.getElementById('introov'))return;const L=HERO.intro();let i=0,tm=null;
  const w=document.createElement('div');w.className='v1';w.id='introovw';w.innerHTML=`<div id="introov" role="dialog" aria-label="Вступ"><div class="inblur"></div><div class="inmid"><div class="incard"><div class="inbg"></div></div><div class="intx"><b></b><p></p></div></div><div class="indots">${L.map(()=>'<i></i>').join('')}</div><button class="inskip" type="button">Пропустити ›</button><button class="ingo" type="button" hidden>Почати 💪</button></div>`;
  document.body.appendChild(w);document.body.classList.add('noscroll');const ov=w.firstChild;
  const bg=ov.querySelector('.inbg'),tb=ov.querySelector('.intx b'),tp=ov.querySelector('.intx p'),dots=[...ov.querySelectorAll('.indots i')],go=ov.querySelector('.ingo');
@@ -2481,11 +2513,11 @@ function introShow(){if(document.getElementById('introov'))return;const L=HERO.i
  const next=()=>{if(i<L.length-1){i++;step();}};
  ov.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.inskip')||e.target.closest('.ingo')){close();return;}next();});step();}
 // 🎓 навчання: жовта бульбашка над потрібною кнопкою, кожна підказка — один раз
-const TUT=[['morning','[data-a=startday]','Почни день 👇'],['card','[data-a=choose]','Обери, як пройдуть пари 👇'],['map','.mapw','Тисни місце на карті — там дії і люди'],['result','[data-a=next]','Подивись, що змінилось, і тисни «Далі»'],['evening','[data-a=pay]','Вечеря й побут: оплати або зекономи 👇'],['phone','[data-a=phone] i','Тобі написали — відкрий телефон 📱']];
+const TUT=[['map','.mapw','Тисни місце на карті — там дії і люди'],['evening','[data-a=pay]','Вечеря й побут: оплати або зекономи 👇'],['phone','[data-a=phone] i','Тобі написали — відкрий телефон 📱']];
 function tutDone(){try{return JSON.parse(ST('kr3-tutdone','[]'));}catch(e){return [];}}
 function tutMark(k){const d=tutDone();if(!d.includes(k)){d.push(k);STS('kr3-tutdone',JSON.stringify(d));}}
 function tutClear(){document.querySelectorAll('.tutw').forEach(x=>x.remove());}
-function tutUpdate(){tutClear();if(!SET.tut()||!G||(P&&P.online&&!iOwnCur())||document.getElementById('introovw')||document.getElementById('mg')||UI.phone||UI.sheet)return;if(P&&P.phase)return;
+function tutUpdate(){tutClear();if(!SET.tut()||!G||(P&&P.online&&!iOwnCur())||document.getElementById('introovw')||document.getElementById('vovw')||(G.phase==='morning'&&typeof lockOn==='function'&&lockOn())||document.getElementById('mg')||UI.phone||UI.sheet)return;if(P&&P.phase)return;
  const d=tutDone();const t=TUT.find(x=>!d.includes(x[0])&&(x[0]==='phone'?G.ph&&G.ph.unread>0:G.phase===x[0])&&document.querySelector(x[1]));if(!t)return;
  const el=document.querySelector(t[1]);const tgt=t[0]==='phone'?el.parentElement:el;const r=tgt.getBoundingClientRect();if(r.height<4)return;
  const w=document.createElement('div');w.className='v1 tutw';const below=r.top<window.innerHeight*0.45;
@@ -2677,7 +2709,7 @@ function gameScreenV1(){if(!G)return null;switch(G.phase){
  case 'mom':return gl(poster(SI('home_visit'),`${DOW[dow()]}, 6:00`,'Від мами — на пари',`<p>Мама загорнула пиріжки і перехрестила на дорогу. Пари о восьмій, а ти за 60 км.</p><button class="btn btn-choice" data-a="momroad" data-k="bus" ${G.money<40?'disabled':''}>🚌 Ранкова маршрутка<small>💰−40 · 6:40 · 🎲 25%: пробка й запізнення</small></button><button class="btn btn-choice" data-a="momroad" data-k="train" ${G.money<15?'disabled':''}>🚆 Електричка о 5:20<small>💰−15 😌−1 · дешево, але рано</small></button>${G.money<15?'<button class="btn btn-choice" data-a="momroad" data-k="free">🙏 Мама дала на дорогу<small>без витрат</small></button>':''}`));
  case 'end':return v1End();}
  return null;}
-function v1Morning(){const n=G.news;const mt=UI.mt||0;const wd=wxToday();const W=WXD[wd]||WXD[''];const c=cityToday();const wc=wcard();const d=gDate();
+function v1Morning(){if(lockOn())return v1Lock();const n=G.news;const mt=UI.mt||0;const wd=wxToday();const W=WXD[wd]||WXD[''];const c=cityToday();const wc=wcard();const d=gDate();
  const hol=holToday();const img=hol?HOLIMG[hol]:NEWSIMG[n.t];const paper=(hol?`<div class="holban">${esc(D7.hol[hol].t)}</div>`:'')+`<div class="paper"><div class="paper-top"><img src="${MI('news_masthead')}" alt=""><div class="mast">ВСЕ РІВНО</div><div class="pno">№${G.dk} · ${d.getDate()} ${MON_G[d.getMonth()]} · ${DOW[dow()]} · ціна 5 грн</div></div><div class="paper-body">${img?`<img class="pphoto" src="${MI('news_'+img)}" alt="">`:n.img?`<img class="pphoto" src="${SRC('img/core/'+n.img+'.webp')}" alt="">`:''}<h3>${esc(n.t)}</h3><p>${esc(n.x)}</p><div class="cols">${(hol?(D7.holheads[hol]||[]).concat(n.heads).slice(0,3):n.heads).map(h=>`<p>${esc(h)}</p>`).join('')}</div></div></div>`;
  const cr=typeof crisisNow==='function'&&crisisNow();const crc=cr?`<div class="wcard">${HERO.crisisArt&&HERO.crisisArt[cr.k]?`<img src="${SI(HERO.crisisArt[cr.k])}" alt="">`:''}<div><small>🔥 Криза міста</small><b>${esc(cr.t)}</b><p>${esc(cr.x)}</p></div></div>`:'';
  const eff=crc+`<div class="mfx"><b>Як це вплинуло на тебе:</b>${G.morningLog.length?G.morningLog.map(m=>`<p>${esc(m)}</p>`).join(''):'<p>Нічого особливого. Уже добре.</p>'}</div>`;
@@ -2768,7 +2800,7 @@ function phoneV1(){const v=UI.phone;const wall=G.phase==='morning'?'city_morning
  if(v==='home')body=`<div class="phapps">${appList().map(([k,i,n])=>`<button data-a="ph" data-v="${k}"><span class="phai">${i}</span><small>${n}</small>${k==='msgs'&&G.ph.unread?`<i class="phbadge">${G.ph.unread}</i>`:''}</button>`).join('')}</div>`;
  else if(v==='radio')body=appRadio();else if(v==='msgs')body=appMsgs();else if(String(v).startsWith('th:'))body=appThread(v.slice(3));else if(v==='tasks')body=appTasks();else if(v==='dream')body=appDream();else if(v==='bank')body=appBank();else if(v==='docs')body=appDocs();else if(v==='contacts')body=appContacts();else if(v==='nav')body=appNav();else if(v==='news')body=appNews();else if(v==='wx')body=appWx();else if(v==='gal')body=appGal();else if(v==='cal')body=appCal();else if(v==='calls')body=appCalls();else if(v==='snake')body=appSnake();else if(v==='web')body=appWeb();else if(v==='gig')body=appGig();else if(String(v).startsWith('send:'))body=appSend(+v.slice(5));else if(v==='loan')body=appLoan();
  return `<div class="v1"><div id="phov"><div class="phone${v==='home'?' home':''}" style="--wall:url(${MI(wall)})"><div class="phbar"><span>${hm(G.clock)}</span><span>${v==='radio'||v==='dream'?'Кривбас-Звʼязок':d.getDate()+' '+MON_G[d.getMonth()]}</span><span class="${(G.bat||0)<=20?'low':''}">${Math.max(0,G.bat||0)}% 🔋</span></div><div class="phscr">${body}</div><div class="phnav"><button data-a="ph" data-v="home" aria-label="Додому"></button></div><button class="phx" data-a="phx" aria-label="Закрити">✕</button>${UI.phz?`<div class="phz"><img src="${SRC(HERO.img+UI.phz+'.webp')}" alt=""><button data-a="phzx">✕ Закрити</button></div>`:''}</div></div></div>`;}
-function appMsgs(){const last={};G.ph.m.forEach(m=>last[m.f]=m);const L=DP.order.concat(DP.people.st_group?['st_group']:[]).filter(k=>last[k]).sort((a,b)=>last[b].id-last[a].id);
+function appMsgs(){const last={};G.ph.m.forEach(m=>last[m.f]=m);const L=DP.order.concat(DP.people.st_group?['st_group']:[]).filter(k=>last[k]&&knownK(k)).sort((a,b)=>last[b].id-last[a].id);
  return phHead('💬 Повідомлення')+`<div class="phlist">${L.length?L.map(k=>{const m=last[k];const un=G.ph.m.filter(x=>x.f===k&&!x.me&&!x.seen).length;const wt=G.ph.m.some(x=>x.f===k&&x.st==='new'&&x.o);return `<button class="phrow" data-a="ph" data-v="th:${k}"><img class="phic" src="${SRC(PAV(k))}" alt=""><span><b>${esc(PN(k))}</b><small>${esc((m.me?'Ти: ':'')+m.t).slice(0,60)}</small>${wt?'<em class="phwait">💬 чекає відповіді</em>':''}</span>${un?`<i>${un}</i>`:''}</button>`;}).join(''):'<p class="note">Поки тихо. Навіть шахраї не пишуть. Напиши комусь у «Контактах».</p>'}</div>`;}
 function appThread(k){const M=G.ph.m.filter(m=>m.f===k).slice(-30);G.ph.m.forEach(m=>{if(m.f===k&&!m.me)m.seen=1;});recountUnread(k);const dead=(G.bat||0)<=0;
  let fd=0;const bub=(t,fresh)=>{if(!fresh)return `<div class="phwho"><img src="${SRC(PAV(k))}" alt=""><div class="phmsg in">${t}</div></div>`;const a=fd,b2=fd+0.9;fd=b2+0.25;return `<div class="phwho phtyp" style="--a:${a}s;--b:${b2}s"><img src="${SRC(PAV(k))}" alt=""><div class="phmsg in"><i></i><i></i><i></i></div></div><div class="phwho fresh" style="--d:${b2}s"><img src="${SRC(PAV(k))}" alt=""><div class="phmsg in">${t}</div></div>`;};
@@ -2793,11 +2825,11 @@ function dead(){return (G.bat||0)<=0;}
 function appLoan(){const rate=G.badCredit?20:10;const L=UI.loan||{};const T=loanDueOpts();
  return phHead('🏦 Кредит')+`<div class="phsec"><p>Гроші можна взяти в банку. Банк завжди дасть, але завжди й забере.</p><p class="note">${rate}% за кожен тиждень${G.badCredit?', бо вже прострочував':''}. Не повернеш вчасно — банк сам спише гроші, решта з пенею 20%, а колектор дзвонитиме щодня.</p></div><div class="phsec"><h4>Скільки?</h4><div class="phbtns">${[200,500,1000].map(a=>`<button data-a="loanamt" data-k="${a}" class="${L.amt===a?'on':''}">${a} грн</button>`).join('')}</div>${L.amt?`<h4>На який строк?</h4><div class="phbtns">${T.map(([d,l])=>`<button data-a="loanterm" data-k="${d}" class="${L.due===d?'on':''}">${l}</button>`).join('')}</div>`:''}${L.amt&&L.due!=null?`<p class="note">Повернути треба буде <b>${loanTotal(L.amt,L.due)} грн</b> до вечора: ${dueName(L.due)}.</p><button class="btn btn-main" data-a="loanok">Взяти кредит</button>`:''}</div><button class="phwide" data-a="ph" data-v="bank">‹ До банку</button>`;}
 function appContacts(){const wk=Math.floor(G.day/5);
- return phHead('👥 Контакти')+`<div class="phlist"><div class="phsec ctsec"><h4>💞 Твої люди</h4><p class="note">Що тепліші стосунки, то відвертіші розмови. Три кружечки ● — і ще одне сердечко.</p>${DP.order.map(k=>{const o=G.rel[k];const r=Math.max(0,Math.min(5,o.r));
+ return phHead('👥 Контакти')+`<div class="phlist"><div class="phsec ctsec"><h4>💞 Твої люди</h4><p class="note">Що тепліші стосунки, то відвертіші розмови. Три кружечки ● — і ще одне сердечко.</p>${DP.order.filter(knownK).map(k=>{const o=G.rel[k];const r=Math.max(0,Math.min(5,o.r));
   return `<div class="ctp"><img src="${SRC(PAV(k))}" alt=""><div class="ctpb"><b>${esc(PN(k))}</b><span class="ctpt">${r?PIC[k][0]:PIC[k][1]} ${esc(tierName(k))}</span><span class="ctph">${PIC[k][0].repeat(r)}${PIC[k][1].repeat(5-r)}<i title="до наступного сердечка">${r<5?'●'.repeat(Math.min(2,o.pt))+'○'.repeat(3-Math.min(2,o.pt)):''}</i></span><span class="ctps">історія ${Math.min(o.s,6)}/6</span><div class="ctpbtn"><button data-a="ph" data-v="th:${k}">💬 Написати</button>${o.r>=4?`<button data-a="help" data-k="${k}" ${G.help[k]===wk?'disabled':''}>${G.help[k]===wk?'✔ допомогли':'🙏 Попросити допомоги'}</button>`:''}</div></div></div>`;}).join('')}</div>
  <div class="phsec"><h4>🧰 Служби</h4><p class="note">Корисні номери. Кожна — раз на день.</p>${DP.svc.map((s,n)=>`<button class="phrow" data-a="svc" data-k="${n}" ${G.svcD[n]===G.dk||G.money<s.m?'disabled':''}><span class="phic">${s.ic}</span><span><b>${esc(s.n)}</b><small>${G.svcD[n]===G.dk?'сьогодні вже викликав':esc(s.d)}</small></span><i>${s.m} грн</i></button>`).join('')}</div></div>`;}
 function appNav(){const rows=[`<div class="phcon"><img src="${SRC(V1+HERO.card)}" alt=""><div><b>${HERO.name} (ти)</b><small>📍 ${esc((placeOf(G.pos)||{}).n||'')} · ${hm(G.clock)}</small></div></div>`];
- DP.order.forEach(k=>{const m=G.meet.find(x=>x.k===k);const home=HERO.contactHome[k];rows.push(`<div class="phcon"><img src="${SRC(PAV(k))}" alt=""><div><b>${esc(PN(k))}</b><small>📍 ${esc(m?(m.lbl||DP.mloc[k][1])+' · чекає тебе'+(m.day>G.day?' завтра':''):home)}</small></div></div>`);});
+ DP.order.filter(knownK).forEach(k=>{const m=G.meet.find(x=>x.k===k);const home=HERO.contactHome[k];rows.push(`<div class="phcon"><img src="${SRC(PAV(k))}" alt=""><div><b>${esc(PN(k))}</b><small>📍 ${esc(m?(m.lbl||DP.mloc[k][1])+' · чекає тебе'+(m.day>G.day?' завтра':''):home)}</small></div></div>`);});
  return phHead('🗺 Навігатор')+`<div class="phlist">${rows.join('')}</div>`;}
 function appNews(){const c=wcard();return phHead('📰 Новини Кривбасу')+`<div class="phsec"><p>📰 <b>${esc(G.news.t)}</b></p><p>${esc(G.news.x)}</p></div>${G.news.heads.map(h=>`<div class="phsec"><p>🗞 ${esc(h)}</p></div>`).join('')}${c?`<div class="phsec"><p>🃏 <b>Цього тижня: ${esc(c.t)}.</b> ${esc(c.x)}</p></div>`:''}`;}
 function appWx(){const W=WXD[wxToday()]||WXD[''];const f=[1,2].map(o=>{const k=wxAt(o);const X=WXD[k]||WXD[''];return `<div class="phwxd"><span>${X[0]}</span><div><b>${o===1?'Завтра':'Післязавтра'}: ${X[1]}, ${wxTemp(o)}°</b>${X[2]?`<small>${X[2]}</small>`:''}</div></div>`;}).join('');
@@ -2837,6 +2869,9 @@ function v1Click(ds){const a=ds.a,k=ds.k;if(!G)return false;
  if(P&&P.online&&ROOM&&ROOM.role==='guest'&&['jar','call','paybill','loanok','loanrepay','secret'].includes(a)&&!ds._dev){const m=Object.assign({},ds);if(a==='loanok'&&UI.loan){m.amt=UI.loan.amt;m.due=UI.loan.due;UI.loan=null;UI.phone='bank';}NET&&NET.send('host',{t:'click',ds:m});return true;}
  switch(a){
   case 'mt':UI.mt=+k;render();return true;
+  case 'lkopen':UI.phone=k;render();return true;
+  case 'lknews':UI.lockNews=1;render();window.scrollTo(0,0);return true;
+  case 'lkback':UI.lockNews=0;render();return true;
   case 'ftab':UI.ft=+k;render();return true;
   case 'gwk':UI.gmore=!UI.gmore;render();return true;
   case 'gtoday':UI.gtl=!UI.gtl;render();return true;
@@ -3022,7 +3057,7 @@ function doA(ds){const a=ds.a,k=ds.k;const b={dataset:ds,classList:{contains:c=>
   case 'pet':newGame(UI.mode,k||null);UI.menu='title';return go();
   case 'continue':G=load();return go();
   case 'again':newGame(G.mode,G.pet,{pure:G.petPure});introShow();return go();
-  case 'startday':startPars();save();return go();
+  case 'startday':{UI.lockNews=0;const v3=G.v35&&!G.v03&&!G.wk&&!G.momTrip;if(v3)G.v03=1;startPars();save();if(v3)vidSeq([{k:'v03_lecture',hold:300}]);}return go();
   case 'choose':choose(+b.dataset.i);save();return go();
   case 'skip':skipPars();save();return go();
   case 'next':next();return go();
@@ -3285,6 +3320,65 @@ function wkSummaryHTML(){if(!G||G.days<10)return '';const w=Math.floor(G.day/5),
  const ch=DP.order.filter(k=>G.rel[k]&&S.rel[k]!=null&&G.rel[k].r!==S.rel[k]).map(k=>`${esc(PN(k).split(' ')[0])} ${G.rel[k].r>S.rel[k]?'⬆':'⬇'}`);
  if(ch.length)rows+=`<li><span>👥 Стосунки</span><b>${ch.join(' · ')}</b></li>`;
  return `<section class="wksum"><h3>📊 Тиждень ${w+1} з ${W}</h3><ul>${rows}</ul><p class="note">💾 Гру збережено. Можна закрити й продовжити пізніше з того самого місця.</p></section>`;}
+
+// ===================== 3.5 · хто знайомий (Студент) =====================
+function knownK(k){return !G||!G.known||!!G.known[k];}
+function meetNew(L){if(!G.known)return;const nw=L.filter(k=>!G.known[k]);nw.forEach(k=>G.known[k]=1);return nw;}
+function firstDay35(){if(P||HERO.id!=='student')return;G.known={st_mom:1,st_dima:1,st_valya:1};G.v35=1;G.ph.m=G.ph.m.filter(m=>!(m.f==='st_valya'&&!m.me&&!m.o));
+ let m=msg('st_mom','Синку, ти вже в гуртожитку? Не забудь поснідати ❤️ Пиши, як там.',['Все добре, мам ❤️','Ага, нормально'],true);m.c34='phlike';
+ msg('st_valya','Ключ від 412-ї у мене на вахті. Вахта до 23:00. Тварин у кімнатах не тримати!'+(G.pet?' І щоб я ніякого кота не бачила 🧐':''),null,true);
+ msg('st_dima','Здоров, сусіде! Я Діма 😄 Пари о 8:00, не проспи. Якщо що — я в 412-й, ліжко біля дверей.',null,true);}
+function firstPair35(){if(!G.known||G.known.st_oksana)return;meetNew(['st_oksana','st_petro','st_group']);
+ const m=msg('st_oksana','Привіт! Я Оксана, староста КН-11 🙂 Додала тебе в чат групи. Ось розклад на тиждень 👇',null,true);m.img='ph/ok_timetable';
+ msg('st_group','Оксана додала тебе в групу «Група КН-11» 👋 Тут розклад, оголошення і мемчики.',null,true);
+ toastLater('📱 Нові контакти: Оксана, Петро Іванович, група КН-11');}
+// ===================== 3.5 · відео =====================
+const VID='vid/student/';
+function vidSeq(L,onEnd){if(document.getElementById('vovw'))return;let i=0,tm=null,v=null,done=false;
+ const w=document.createElement('div');w.className='v1';w.id='vovw';w.innerHTML=`<div class="vov" role="dialog" aria-label="Відео"><div class="vblur"></div><div class="vbox"><video playsinline preload="auto"></video><div class="vcap"></div></div><button class="vskip" type="button">Пропустити ›</button><button class="vsnd" type="button" hidden>🔊 Увімкнути звук</button></div>`;
+ document.body.appendChild(w);document.body.classList.add('noscroll');const ov=w.firstChild;v=ov.querySelector('video');const cap=ov.querySelector('.vcap'),bl=ov.querySelector('.vblur'),sb=ov.querySelector('.vsnd');
+ const fin=()=>{if(done)return;done=true;clearTimeout(tm);try{v.pause();}catch(x){}ov.classList.add('out');document.body.classList.remove('noscroll');setTimeout(()=>{w.remove();if(onEnd)onEnd();render();},420);};
+ const nxt=()=>{clearTimeout(tm);if(i<L.length-1){i++;play();}else fin();};
+ const play=()=>{const s=L[i];cap.classList.remove('on');cap.textContent='';v.poster=SRC(VID+s.k+'.webp');bl.style.backgroundImage=`url("${SRC(VID+s.k+'.webp')}")`;v.src=SRC(VID+s.k+'.mp4');v.muted=false;
+  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;sb.hidden=false;v.play().catch(()=>{tm=setTimeout(nxt,3500);if(s.cap){cap.textContent=s.cap;cap.classList.add('on');}});});
+  if(s.cap){const at=s.at||0;const sh=()=>{if(v.currentTime>=at){cap.textContent=s.cap;cap.classList.add('on');v.removeEventListener('timeupdate',sh);}};v.addEventListener('timeupdate',sh);}};
+ v.addEventListener('ended',()=>{tm=setTimeout(nxt,L[i].hold||500);});
+ v.addEventListener('error',()=>{if(L[i].cap){cap.textContent=L[i].cap;cap.classList.add('on');}tm=setTimeout(nxt,3000);});
+ sb.addEventListener('click',e=>{e.stopPropagation();v.muted=false;sb.hidden=true;});
+ ov.querySelector('.vskip').addEventListener('click',e=>{e.stopPropagation();fin();});
+ ov.addEventListener('click',e=>{if(e.target.closest('button'))return;if(v.ended||v.error||v.paused)nxt();});
+ play();}
+function introVid(){vidSeq([{k:'v02_city',cap:'Ти — студент першого курсу. Гуртожиток, пари і стипендія щопʼятниці.',at:6,hold:1400},{k:'v01_alarm',hold:200}]);}
+// ===================== 3.5 · ранок: екран блокування і канал новин =====================
+function lockOn(){return HERO.id==='student'&&G&&G.mode!=='day';}
+function lockTime(){return G.wk?'09:30':G.momTrip?'05:40':'07:30';}
+function lkN(ic,nm,tx,opt){opt=opt||{};return `<${opt.a?'button':'div'} class="lk-n${opt.cls?' '+opt.cls:''}"${opt.a?` data-a="${opt.a}" data-k="${opt.k||''}"`:''}><span class="lk-ic">${ic}</span><span class="lk-b"><b>${nm}</b><small>${tx}</small>${opt.btn||''}</span><time>${opt.t||''}</time></${opt.a?'button':'div'}>`;}
+function v1Lock(){if(UI.lockNews)return v1News();const d=gDate();const wd=wxToday();const W=WXD[wd]||WXD[''];const n=G.news;const L=[];
+ (G.bills||[]).forEach((b,i)=>{if(b.due<=G.day)L.push(lkN('💳','Кривбас-Банк',`${esc(b.t)}: ${b.amt} грн — оплата сьогодні${b.late?' (з пенею)':''}`,{cls:'lk-bill',t:'зараз',btn:`<button class="lk-pay" data-a="paybill" data-k="${i}" ${G.money<b.amt?'disabled':''}>${G.money<b.amt?'Не вистачає':'Оплатити'}</button>`}));});
+ if(G.dk===1&&G.v35){L.push(lkN('💳','Кривбас-Банк',`На картці ${G.money} грн. Стипендія — щопʼятниці.`,{t:'7:00'}));if(G.dream)L.push(lkN('🎯','Мрія',`${esc(G.dream.t)}: ${G.jar||0} з ${G.dream.cost} грн`,{t:'7:00'}));}
+ const seen={};G.ph.m.slice().reverse().forEach(m=>{if(m.me||m.seen||seen[m.f]||!knownK(m.f)||Object.keys(seen).length>=3)return;seen[m.f]=1;L.push(lkN(`<img src="${SRC(PAV(m.f))}" alt="">`,esc(PN(m.f)),m.img?'📷 Фото'+(m.t?' · '+esc(m.t.slice(0,80)):''):esc(String(m.t).slice(0,150)),{a:'lkopen',k:'th:'+m.f,t:'7:'+String(10+(m.id%40)).padStart(2,'0')}));});
+ const cr=typeof crisisNow==='function'&&crisisNow();
+ L.push(lkN('📰','Кривбас ⚡ Новини',`${esc(n.t)}${G.morningLog&&G.morningLog.length?'<br><i>👉 '+esc(G.morningLog[0])+'</i>':''}`,{a:'lknews',t:'6:45'}));
+ if(cr)L.push(lkN('🔥','Кривбас ⚡ Новини',`Криза міста: ${esc(cr.t)}`,{a:'lknews',t:'6:50'}));
+ const T=[];if(G.wk)T.push('Вихідний: пар немає, вільний день з 10:00');else if(G.momTrip)T.push('Ти в мами. Їхати на пари: маршрутка 6:40 або електричка 5:20');else if(G.plan)T.push(`${esc(G.plan.t)} — університет, з 8:00`);
+ G.meet.filter(x=>x.day===G.day).forEach(x=>T.push(`${esc(HERO.mlab[x.k])}: ${esc(x.lbl||DP.mloc[x.k][1])}`));
+ L.push(lkN('📅','Сьогодні',T.join('<br>')||'Нічого обовʼязкового',{t:''}));
+ const say=G.dk===1?sayHTML(sLine('intro',true)):'';
+ return `<div class="v1"><div class="tscr gtscr lockscr"><div class="minibar"><img src="${SRC(V1+HERO.card)}" alt="${HERO.name}"><b>${P?esc(P.pl[P.cur].name):HERO.name}</b><span>${dateLabel()}</span><button class="phbtn" data-a="phone" aria-label="Телефон">📱<i style="${G.ph.unread?'':'display:none'}">${G.ph.unread}</i></button><button class="gmapbtn" data-a="gmap" aria-label="Карта міста">🗺<i></i></button><button class="minigear" data-a="settings" aria-label="Налаштування">⚙</button></div>${weekRow()}
+ <div class="lock" style="--wp:url('${SRC(G.wk?'img/menu/city_evening.webp':'img/menu/city_morning.webp')}')"><div class="lk-top"><div class="lk-time">${lockTime()}</div><div class="lk-date">${DOW[dow()]}, ${d.getDate()} ${MON_G[d.getMonth()]} · ${W[0]} ${wxTemp(0)}°</div></div>${say}<div class="lk-list">${L.join('')}</div>
+ <div class="lk-go"><button class="btn btn-main mstart" data-a="startday">${G.wk?'🌤 Вийти з дому':G.momTrip?'🏠 Прокинутись у мами':'🌞 Почати день'}</button></div></div></div></div>`;}
+function v1News(){const n=G.news;const hol=holToday();const img=hol?HOLIMG[hol]:NEWSIMG[n.t];const c=cityToday();const wc=wcard();const cr=typeof crisisNow==='function'&&crisisNow();const d=gDate();
+ const post=(t,body,im)=>`<div class="nw-p">${im?`<img src="${im}" alt="">`:''}<div class="nw-b">${body}<time>${t}</time></div></div>`;
+ const fx=G.morningLog&&G.morningLog.length?`<div class="nw-fx"><b>👉 Як це вплине на тебе:</b>${G.morningLog.map(m=>`<p>${esc(m)}</p>`).join('')}</div>`:'<div class="nw-fx"><b>👉 Для тебе:</b><p>Нічого особливого. Уже добре.</p></div>';
+ let B='';
+ if(wc)B+=`<div class="nw-pin"><img src="${SRC(V1+wc.img+'.webp')}" alt=""><div><small>📌 Закріплене · Карта тижня</small><b>${esc(wc.t)}</b><p>${esc(wc.x)}</p></div></div>`;
+ B+=`<div class="nw-day">${d.getDate()} ${MON_G[d.getMonth()]}</div>`;
+ if(hol)B+=post('06:30',`<b>🎉 ${esc(D7.hol[hol].t)}</b>`,null);
+ B+=post('06:45',`<b>${esc(n.t)}</b><p>${esc(n.x)}</p>${fx}`,img?MI('news_'+img):n.img?SRC('img/core/'+n.img+'.webp'):null);
+ if(cr)B+=post('06:50',`<b>🔥 Криза міста: ${esc(cr.t)}</b><p>${esc(cr.x)}</p>`,HERO.crisisArt&&HERO.crisisArt[cr.k]?SI(HERO.crisisArt[cr.k]):null);
+ (hol?(D7.holheads[hol]||[]).concat(n.heads).slice(0,3):n.heads).forEach((h,i)=>{B+=post('07:'+String(5+i*12).padStart(2,'0'),`<p>${esc(h)}</p>`,null);});
+ B+=post('07:20',`<b>🏙 Місто сьогодні</b><p>${esc(c[1])}</p>`,MI(c[0]));
+ return `<div class="v1"><div class="tscr gtscr lockscr"><div class="nw"><div class="nw-h"><button class="nw-back" data-a="lkback">‹</button><span class="nw-av">⚡</span><div><b>Кривбас ⚡ Новини</b><small>12,4 тис. підписників</small></div></div><div class="nw-list">${B}</div><div class="lk-go"><button class="btn btn-main mstart" data-a="startday">${G.wk?'🌤 Вийти з дому':G.momTrip?'🏠 Прокинутись у мами':'🌞 Почати день'}</button></div></div></div></div>`;}
 
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))snd('click');},true);
 
