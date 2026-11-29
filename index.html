@@ -1756,14 +1756,15 @@ function msg(f,t,o,force){if(G.known&&!G.known[f])return {id:0,f,t,o:o||null,st:
 function greet(t){const h=G.clock/60;const g=h<11?['Доброго ранку','доброго ранку']:h<17?['Доброго дня','доброго дня']:['Добрий вечір','добрий вечір'];return String(t).replace(/Добр(ий вечір|ого дня|ого ранку)/g,g[0]).replace(/добр(ий вечір|ого дня|ого ранку)/g,g[1]);}
 function me(f,t){G.ph.m.push({id:++G.ph.nid,f,t:greet(t),me:true,d:G.day});}
 // не більше 2 «самих» повідомлень на день, по одному між діями, у перший день — тиша, без повторів
+function busy(k){if(!G||!G.ph)return false;const r=G.rel&&G.rel[k];if(r&&r.sulk===G.dk)return true;const T=G.ph.m.filter(m=>m.f===k);let n=0;T.forEach((m,i)=>{if(m.me||m.dk!==G.dk)return;const pv=T[i-1];if(pv&&pv.me)return;n++;});return n>=2;}
 function canInbound(){const P=G.ph;if(G.day<1)return false;if(P.inD!==G.dk){P.inD=G.dk;P.inN=0;P.inS=-1;}return P.inN<2&&P.inS!==G.slot;}
 function spendIn(){G.ph.inN++;G.ph.inS=G.slot;}
-function inbound(f,t,o,key){const k=key||(f+'|'+t);if(G.ph.seen[k]||!canInbound())return false;G.ph.seen[k]=1;spendIn();msg(f,t,o);return true;}
+function inbound(f,t,o,key){const k=key||(f+'|'+t);if(G.ph.seen[k]||!canInbound()||busy(f))return false;G.ph.seen[k]=1;spendIn();msg(f,t,o);return true;}
 // що може написати людина сама
 // люди самі кличуть на свою наступну зустріч (Оксану кличе гравець): до двох запрошень на день, по одному між діями
 function storyInbound(){if(!G||G.phase==='end')return false;if(G.v35&&G.day<2)return false;const P=G.ph;if(P.stD!==G.dk){P.stD=G.dk;P.stN=0;P.stS=-1;}if(P.stN>=2||P.stS===G.slot)return false;
- const R=DP.order.filter(k=>k!=='st_oksana'&&storyNext(k)&&G.rel[k].invDk!==G.dk&&!P.m.some(m=>m.f===k&&m.st==='new'));if(!R.length||rnd()>0.6)return false;
- const R2=R.filter(k=>{const pr=P.m.filter(m=>m.f===k&&m.inv&&m.inv.s===G.rel[k].s);return !pr.length||G.dk-(pr[pr.length-1].dk||0)>=2;});if(!R2.length)return false;const k=pick(R2);const s=G.rel[k].s;const st=DP.stories[k][s];G.rel[k].invDk=G.dk;P.stN++;P.stS=G.slot;const nPr=P.m.filter(m=>m.f===k&&m.inv&&m.inv.s===s).length;const RE={st_petro:['Я досі чекаю вас на розмову.','Востаннє нагадую.'],st_mom:['Синку, я знову про своє.','Ну то як, синку?'],st_dima:['Бро, я знову про те саме.','Ну що, надумав?'],st_valya:['Я знову питаю.','Ну?']};const qt=nPr&&RE[k]?RE[k][Math.min(nPr-1,RE[k].length-1)]+' '+st.q:st.q;const m=msg(k,qt,[st.yes,st.no]);m.inv={k,s,ib:1};return true;}
+ const R=DP.order.filter(k=>k!=='st_oksana'&&!busy(k)&&storyNext(k)&&G.rel[k].invDk!==G.dk&&!P.m.some(m=>m.f===k&&m.st==='new'));if(!R.length||rnd()>0.6)return false;
+ const R2=R.filter(k=>{const pr=P.m.filter(m=>m.f===k&&m.inv&&m.inv.s===G.rel[k].s);return !pr.length||G.dk-(pr[pr.length-1].dk||0)>=2;});if(!R2.length)return false;const k=pick(R2);const s=G.rel[k].s;const st=DP.stories[k][s];G.rel[k].invDk=G.dk;P.stN++;P.stS=G.slot;const nPr=P.m.filter(m=>m.f===k&&m.inv&&m.inv.s===s).length;const RE={st_petro:['Я досі чекаю вас на розмову.','Востаннє нагадую.'],st_mom:['Синку, я знову про своє.','Ну то як, синку?'],st_dima:['Бро, я знову про те саме.','Ну що, надумав?'],st_valya:['Я знову питаю.','Ну?']};const MISS={st_petro:'Ви тоді так і не зайшли. Пропоную ще раз:',st_mom:'Синку, ми ж домовлялись, а ти пропав 😔',st_dima:'Бро, ти тоді так і не прийшов 😒 Давай ще раз:',st_valya:'Ти ж обіцяв прийти, студенте.'};const prv=P.m.filter(m=>m.f===k&&m.inv&&m.inv.s===s).pop();const said=prv?P.m.find(m=>m.me&&m.f===k&&m.id>prv.id):null;const missed=!!(said&&said.t===st.yes);if(missed){G.rel[k].s++;P.stN--;return false;}const qt=nPr&&RE[k]?(missed&&MISS[k]?MISS[k]:RE[k][Math.min(nPr-1,RE[k].length-1)])+' '+st.q:st.q;const m=msg(k,qt,[st.yes,st.no]);m.inv={k,s,ib:1};return true;}
 function tryInbound(){if(storyInbound())return;if(!canInbound()||rnd()>0.5)return;
  // відкладені відповіді (продовження розмов)
  const qi=G.ph.q.findIndex(x=>x.day<=G.day);if(qi>=0){const x=G.ph.q.splice(qi,1)[0];spendIn();msg(x.f,x.t);if(x.fx)add(x.fx);return;}
@@ -1771,15 +1772,15 @@ function tryInbound(){if(storyInbound())return;if(!canInbound()||rnd()>0.5)retur
  DP.order.forEach(k=>{const o=G.rel[k];
   if(o.r>=4&&DP.init[k])DP.init[k].forEach((I,j)=>opts.push(()=>inbound(k,I.q,I.o.map(x=>x[0]),'init'+k+j)&&(lastIn().init={k,j})));
   if(o.r>=1&&G.slot<3&&G.tasks.filter(t=>!t.done&&t.day===G.day).length===0)opts.push(()=>errandOffer(k));});
- DP.npcm.forEach((x,j)=>{if(G.rel[x.f]&&x.o)opts.push(()=>inbound(x.f,x.t,x.o.map(o=>o[0]),'npcm'+j)&&(lastIn().npc=j));});
+ DP.npcm.forEach((x,j)=>{if(G.v35&&/контрольна/.test(x.t)&&sessionWeek(Math.floor(G.day/5)))return;if(G.rel[x.f]&&x.o)opts.push(()=>inbound(x.f,x.t,x.o.map(o=>o[0]),'npcm'+j)&&(lastIn().npc=j));});
  shuffle(opts).some(f=>f());}
 function lastIn(){return G.ph.m[G.ph.m.length-1];}
 // доручення «по дорозі»
-function errandOffer(k){const locs=Object.keys(HERO.places).filter(l=>DP.it[l]&&DP.at[l]);const loc=pick(locs);const it=pick(DP.it[loc]);
+function errandOffer(k){const locs=Object.keys(HERO.places).filter(l=>l!=='bus'&&DP.it[l]&&DP.at[l]);const loc=pick(locs);const it=pick(DP.it[loc]);
  const t=DP.tpl[k].replace('{at}',DP.at[loc]).replace('{it}',it);
  if(!inbound(k,t+`\n📌 ${HERO.places[loc].n} · сьогодні · за бажанням`,['Добре, захоплю 👍','Сьогодні не вийде'],'err'+k+loc+it))return false;
  lastIn().err={k,loc,it};return true;}
-function checkTasks(){G.tasks.forEach(t=>{if(!t.done&&!t.failed&&t.day===G.day&&G.pos===t.loc){t.done=1;authAdd(1);rel(t.k,1);msg(t.k,`✅ Дякую за «${t.item}»!${t.k==='st_mom'?' ❤️':' 🙏'}`,null,true);toastLater(`📌 Доручення виконано: ${t.item}`);}});}
+function checkTasks(){G.tasks.forEach(t=>{if(!t.done&&!t.failed&&t.day===G.day&&G.pos===t.loc){t.done=1;authAdd(1);rel(t.k,1);msg(t.k,`✅ Дякую, що приніс!${t.k==='st_mom'?' ❤️':' 🙏'}`,null,true);toastLater(`📌 Доручення виконано: ${t.item}`);}});}
 // відповідь на повідомлення з вибором
 function answer(id,i){const m=G.ph.m.find(x=>x.id===id);if(!m||m.st!=='new')return;m.st='done';const k=m.f;c34Answered(k);const lbl=m.o[i];me(k,lbl);
  if(m.c34){c34Ans(m,i,k);return;}
@@ -3160,7 +3161,7 @@ function c34Silence(){if(!c34On()||!G.ph)return;const S=G.sil||(G.sil={});const 
    else{rel(k,-1,true);G.momVisit=G.dk;S[k]=0;msg(k,'Все, я їду до тебе. Буду ввечері.',null,true);}
   }else if(SILR[k]){
    if(n===1)msg(k,SILR[k][0],SILR[k][1]);
-   else{rel(k,-1,true);S[k]=0;msg(k,k==='st_petro'?'Зрозуміло.':'Ну й мовчи 😒',null,true);}
+   else{rel(k,-1,true);S[k]=0;G.rel[k].sulk=G.dk;msg(k,k==='st_petro'?'Зрозуміло.':'Ну й мовчи 😒',null,true);}
   }});}
 function c34Answered(k){if(G&&G.sil)G.sil[k]=0;}
 // гуртожиток: попався на драбині
@@ -3224,7 +3225,7 @@ const PH34={
  st_mom:[['ph/mom_varenyky','Ліплю вареники. З картоплею, як ти любиш 🥟','a'],['ph/mom_village','У нас у Лозуватці такий захід сьогодні','a'],['ph/mom_pie','Спекла пиріг. Шкода, тебе нема 🥧','a'],['ph/mom_borsch','Зварила борщ. Приїжджай!','a'],['ph/mom_jars','Закрутки на зиму готові. Тобі відкладу 🫙','a'],['ph/mom_garden','Помідори пішли! Приїдеш — нарву 🍅','s'],['ph/mom_pumpkin','Дивись, який виріс! 🎃','au'],['ph/mom_scarf','Вʼяжу тобі шарф 🧣','ns'],['ph/mom_fence','Галя пофарбувала паркан у рожевий 😄 Тепер нас з траси видно','nw'],['ph/mom_snow_selfie','Замело все! Чистила доріжку 😅','w'],['ph/mom_svyatvechir','Кутя готова. Сумую, що ти не вдома 🕯','w'],['ph/mom_frost','Такий мороз, що вікна в узорах ❄️','w'],['ph/mom_cherry','Вишня зацвіла 🌸','sp'],['ph/mom_easter','Паску спекла. Христос воскрес! 🥚','sp'],['ph/mom_seedlings','Розсада підросла 🌱','sp'],['ph/mom_sunflowers','Соняшники за селом цвітуть 🌻 Сфотографувалась, як ти вчив!','s'],['ph/mom_strawberry','Полуниця пішла! Приїжджай, поки є 🍓','s'],['ph/mom_cherry_varenyky','Вареники з вишнями. Твої улюблені 🍒','s'],['ph/mom_potatoes','Викопала картоплю. Спина болить, зате урожай добрий 🥔','au'],['ph/mom_compote','Закрила компот з яблук. Тобі вже три банки відклала 🍎','au'],['ph/mom_first_snow','Перший сніг! А гарбузи ще не прибрала 😅','lau']],
  st_momcat:[['ph/momcat_porch','Твій кіт гріється на ґанку ☀️','a','c'],['ph/momcat_hens','Полює на курей 😂','a','c'],['ph/momcat_sofa','Ми з твоїм котом дивимось серіал 🐱','a','c'],['ph/momper_cushion','Твій перс зайняв мою подушку 😄','a','p'],['ph/momper_flowers','Не подобаються йому мої квіти 🙄','a','p'],['ph/momper_stove','Годую твого перса. Вередує 🙈','a','p']],
  st_oksana:[['ph/ok_coffee','Ранкова кава й конспект ☕','a'],['ph/ok_sunset','Захід над Саксаганню 🌅','a'],['ph/ok_kitten','Знайшла кошеня, дивись 🥺','a'],['ph/ok_cinema','Я в кіно 🍿','a'],['ph/ok_rain_tea','Дощ, чай і книжка 📖','a'],['ph/ok_library','Сиджу в читальній залі 📚','a'],['ph/ok_stray_kitten','Біля універу кошеня, підгодовую 🐾','a'],['ph/ok_clock_selfie','Я біля квіткового годинника 😊','nw'],['ph/ok_autumn','Осінь у парку 🍂','au'],['ph/ok_cherry','Весна 🌸','sp'],['ph/ok_winter_selfie','Парк у гірляндах ✨','w'],['ph/ok_rink','Ковзанка! Ти вмієш? ⛸','w']],
- st_dima:[['ph/dima_shawarma','Шаурма розміром з мене 🌯','a'],['ph/dima_repair','Лагоджу телефон за 300 грн 💪','a'],['ph/dima_concert','Я на концерті! 🤘','a'],['ph/dima_potatoes','Смажена картопля. Буде на двох 🥔','a'],['ph/dima_gym','Качаюсь 💪','a'],['ph/dima_guitar','Купив гітару з рук за 500 🎸','a'],['ph/dima_burnt_pizza','Ну… піца трохи підгоріла 🔥','a'],['ph/dima_party','Вечірка на поверсі 🎉','a'],['ph/dima_batteries','Купи батарейки, як будеш у магазині 🔋','a'],['ph/dima_pike','БРО ДИВИСЬ ЯКУ ЩУКУ ВПІЙМАВ 🐟','nw'],['ph/dima_busstop','Ненавиджу ранки 😩','w'],['ph/dima_snowballs','Сніжки у дворі, виходь! ❄️','w'],['ph/dima_icefish','Зимова рибалка 🎣','w']],
+ st_dima:[['ph/dima_shawarma','Шаурма розміром з мене 🌯','a'],['ph/dima_repair','Лагоджу телефон за 300 грн 💪','a'],['ph/dima_concert','Я на концерті! 🤘','a'],['ph/dima_potatoes','Смажена картопля. Буде на двох 🥔','a'],['ph/dima_gym','Качаюсь 💪','a'],['ph/dima_guitar','Купив гітару з рук за 500 🎸','a'],['ph/dima_burnt_pizza','Ну… піца трохи підгоріла 🔥','a'],['ph/dima_party','Вечірка на поверсі 🎉','a'],['ph/dima_batteries','Сіли батарейки в усьому, що є в кімнаті 🔋','a'],['ph/dima_pike','БРО ДИВИСЬ ЯКУ ЩУКУ ВПІЙМАВ 🐟','nw'],['ph/dima_busstop','Ненавиджу ранки 😩','w'],['ph/dima_snowballs','Сніжки у дворі, виходь! ❄️','w'],['ph/dima_icefish','Зимова рибалка 🎣','w']],
  st_valya:[['ph/valya_murchyk','Мурчик знову котлету вкрав 😾','a'],['ph/valya_murchyk_desk','Мурчик сьогодні чергує замість мене 😼','a'],['ph/valya_geranium','Герань моя зацвіла. На кухні не чіпати! 🌺','a'],['ph/valya_socks','Навʼязала шкарпеток. Хто мерзне — заходьте 🧦','ns']],
  st_petro:[['ph/petro_chess','Партія в парку. Суперник думає вже двадцять хвилин.','au'],['ph/petro_apples','Урожай на дачі. Завтра принесу на кафедру — пригощайтеся.','nw'],['ph/petro_board','Завтра почнемо з геометрії. Підготуйтеся.','a']],
  st_group:[['ph/grp_asleep','Хто спить на парі — той не здає 😂','a'],['ph/grp_cat_desk','Хто привів кота на пару? 😹','a'],['ph/grp_pizza_night','Ніч перед модулем 🍕','a'],['ph/grp_vending','Автомат знову зʼїв гроші 😡','a'],['ph/grp_kitchen','Кухня в гуртожитку о 19:00 😵','a'],['ph/grp_selfie','Наша група 🫶','a'],['ph/grp_exam','Модуль. Удачі всім 🙏','a'],['ph/grp_books','Підготовка до сесії 📚','a'],['ph/grp_birthday','З днем народження, старосто! 🎂','a'],['ph/grp_snowman','Сніговик біля універу ☃️','w'],['ph/grp_ny_tree','Ялинка в гуртожитку 🎄','w'],['ph/grp_beach','Карачуни, хто з нами? 🏐','s']],
@@ -3238,7 +3239,7 @@ function seasOk(f){const s=G.season;const mo=gDate().getMonth();return f==='a'||
 function c34PhotosOld(){if(!c34On()||!G.ph||G.day<1)return;const S=G.phS||(G.phS={});const n=G.days>=20?0.6:1;
  Object.keys(PHP).forEach(k=>{if(rnd()>PHP[k]*n)return;let L=PH34[k];if(k==='st_mom'&&G.catMom&&rnd()<0.5)L=PH34.st_momcat.filter(x=>x[3]===(G.petPure?'p':'c'));
   const C=L.filter(x=>!S[x[0]]&&seasOk(x[2]));if(!C.length)return;const x=pick(C);S[x[0]]=1;
-  const ask=k!=='st_group'&&rnd()<0.3;const m=msg(k,x[1],ask?(k==='st_petro'?['Дуже гарно!','👍']:['❤️','Класно!']):null,true);m.img=x[0];if(ask)m.c34='phlike';});}
+  const ask=k!=='st_group'&&rnd()<0.3;const m=msg(k,x[1],ask?(k==='st_petro'?['Дякую, Петре Івановичу','👍']:['❤️','Класно!']):null,true);m.img=x[0];if(ask)m.c34='phlike';});}
 function camAdd(p){if(!G||!p)return;p=String(p);if(p.indexOf('img/student/')<0&&!/^ph\//.test(p))return;const c=G.cam||(G.cam=[]);const k=p.replace(/^.*img\/student\//,'').replace(/\.webp.*$/,'');if(!/^[a-z0-9_\/]+$/.test(k)||c.includes(k)||(!/^ph\//.test(k)&&!CAMOK.includes(k)))return;c.push(k);if(c.length>80)c.shift();}
 function camEvening(how){if(!c34On())return;const din=(G.borsch||0)>0&&how?'ph/din_borsch':!how?'ph/din_bread':G.momVisit===G.dk||(G.dorm&&G.dorm.evicted)?'ph/din_cutlets':pick(['ph/din_noodles','ph/din_shawarma','ph/din_pelmeni']);camAdd(din);
  if(G.pet==='cat'&&!G.catMom){const L=(G.petPure?['per_laptop','per_basket','per_books','per_bowl','per_blanket','per_snow']:['cat_notes','cat_box','cat_window','cat_sausage','cat_hoodie','cat_yawn']).map(x=>'ph/'+x).filter(x=>!(G.cam||[]).includes(x)&&(x!=='ph/per_snow'||G.season==='winter'));if(L.length)camAdd(pick(L));}}
@@ -3398,7 +3399,7 @@ function appPick(k){const C=G.cam||[];return phHead('📷 Фото для: '+esc
 // фото тільки від знайомих і тих, з ким тепло
 function phGate(k){if(!knownK(k))return false;const r=G.rel[k]?G.rel[k].r:0;
  if(k==='st_oksana')return r>=2;if(k==='st_petro')return r>=3;if(k==='st_valya')return r>=2&&!(G.dorm&&G.dorm.evicted);return true;}
-function phSend(k,x){const ask=k!=='st_group'&&rnd()<0.3;const m=msg(k,x[1],ask?(k==='st_petro'?['Дуже гарно!','👍']:['❤️','Класно!']):null,true);if(m.dummy)return;m.img=x[0];if(ask)m.c34='phlike';else m.quiet=1;}
+function phSend(k,x){if(busy(k))return;const ask=k!=='st_group'&&rnd()<0.3;const m=msg(k,x[1],ask?(k==='st_petro'?['Дякую, Петре Івановичу','👍']:['❤️','Класно!']):null,true);if(m.dummy)return;m.img=x[0];if(ask)m.c34='phlike';else m.quiet=1;}
 function c34Photos(){if(!c34On()||!G.ph||G.day<1)return;const S=G.phS||(G.phS={});const C=[];
  Object.keys(PHP).filter(phGate).forEach(k=>{if(rnd()>PHP[k])return;let L=PH34[k];if(k==='st_mom'&&G.catMom&&rnd()<0.5)L=PH34.st_momcat.filter(x=>x[3]===(G.petPure?'p':'c'));const A=L.filter(x=>!S[x[0]]&&seasOk(x[2]));if(A.length)C.push([k,pick(A)]);});
  C.sort(()=>rnd()-.5);G.phQ=[];C.slice(0,2).forEach(([k,x],i)=>{S[x[0]]=1;if(i===0)phSend(k,x);else G.phQ.push({k,x});});}
@@ -3428,11 +3429,11 @@ function callTw(loc){return callOn(loc)&&CALLS[loc]?(CALLS[loc].tw||[]):[];}
 function callActs(loc){if(!callOn(loc))return [];const c=CALLS[loc];return c?[c.a]:[];}
 function callsDaily(){if(!G.v35||P||G.callD===G.dk)return;G.callD=G.dk;G.calls={dk:G.dk,L:[]};if(G.dk<2)return;
  const P0=G.wk?Object.assign({},HERO.places,D.wplaces):HERO.places;const used={};const H=(G.callHist=(G.callHist||[]).filter(x=>x.dk>=G.dk-3));const last=[].concat(...H.map(x=>x.L));
- const wN=Math.floor(G.day/5);const C=Object.keys(CALLS).filter(l=>P0[l]&&knownK(CALLS[l].f)&&!last.includes(l)&&!(l==='bus'&&(G.weekly.parcel===wN||G.busW===wN))&&!(l==='clinic'&&G.dovW===wN)&&(()=>{try{return CALLS[l].ok();}catch(x){return false;}})()).sort(()=>rnd()-.5);
+ const wN=Math.floor(G.day/5);const CW=G.callWk||(G.callWk={});const C=Object.keys(CALLS).filter(l=>CW[l]!==wN&&P0[l]&&knownK(CALLS[l].f)&&!busy(CALLS[l].f)&&!last.includes(l)&&!(l==='bus'&&(G.weekly.parcel===wN||G.busW===wN))&&!(l==='clinic'&&G.dovW===wN)&&(()=>{try{return CALLS[l].ok();}catch(x){return false;}})()).sort(()=>rnd()-.5);
  const n=G.wk?2:(rnd()<0.5?2:1);
  for(const l of C){if(G.calls.L.length>=n)break;const c=CALLS[l];if(used[c.f])continue;used[c.f]=1;G.calls.L.push(l);
   const m=msg(c.f,c.q,['Буду! 👍','Не сьогодні'],false);if(m.dummy)continue;m.c34='call';m.call=l;}
- H.push({dk:G.dk,L:G.calls.L.slice()});G.calls.L.forEach(l=>{if(l==='bus')G.busW=Math.floor(G.day/5);if(l==='clinic')G.dovW=Math.floor(G.day/5);});}
+ H.push({dk:G.dk,L:G.calls.L.slice()});G.calls.L.forEach(l=>{CW[l]=wN;});G.calls.L.forEach(l=>{if(l==='bus')G.busW=Math.floor(G.day/5);if(l==='clinic')G.dovW=Math.floor(G.day/5);});}
 function callAns(m,i,k){if(i===1){if(G.calls&&G.calls.dk===G.dk)G.calls.L=G.calls.L.filter(x=>x!==m.call);msg(k,pick(['Ну добре, іншим разом 🙂','Окей, зрозумів','Шкода. Наступного разу!']),null,true);}
  else msg(k,pick(['Чекаю! 👍','Супер, домовились 🙌','Добре, до зустрічі!'])+' 📍 '+((HERO.places[m.call]||D.wplaces[m.call]||{}).n||''),null,true);}
 function callDone(a){const loc=Object.keys(CALLS).find(l=>CALLS[l].a.k===a.k);if(G.calls)G.calls.L=G.calls.L.filter(x=>x!==loc);const w=Math.floor(G.day/5);
