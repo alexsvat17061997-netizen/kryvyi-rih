@@ -3547,13 +3547,18 @@ function cbEvening(){if(!c34On())return;
 // оцінки з журналу
 function cbGrade(g){if(g<=2){if(!cbFire('o_two'))cbFire('d_two');}else if(g===5){cbFlag('five');cbFire('o_five');}}
 // реакції на надіслані фото: на що саме фото
-const PHT=[['cheap',/din_noodles|din_bread|din_pelmeni|din_shawarma|cook_burnt|shawarma/],['good',/din_borsch|din_cutlets|cook_pasta|cook_eggs|borsch|dorm_kitchen/],['notes',/me_math|notes|library|lecture|exam/],['broken',/cracked_phone/],['clean',/cleanup|dima_sweeps/]];
+const PHT=[['cat',/cat_|per_|kitten/],['me',/walk_city|selfie/],['cheap',/din_noodles|din_bread|din_pelmeni|din_shawarma|cook_burnt|shawarma/],['good',/din_borsch|din_cutlets|cook_pasta|cook_eggs|borsch|dorm_kitchen/],['notes',/me_math|notes|library|lecture|exam/],['broken',/cracked_phone/],['clean',/cleanup|dima_sweeps/]];
 const PHR={cheap:{st_mom:['Ох, і це вся вечеря? 😅 Завтра передам тобі котлет маршруткою, забереш на автостанції!',()=>{G.forceCall={loc:'bus',dk:G.dk+1};}],st_dima:['О, висока студентська кухня 😂 Приходь, у мене хоч кетчуп є.',()=>rel('st_dima',1)]},
  good:{st_mom:['От це я розумію! Мамин рецепт? ❤️',()=>rel('st_mom',1)],st_dima:['Нічого собі, ти там ресторан відкрив? А мені залишив? 😅',()=>rel('st_dima',1)]},
  notes:{st_oksana:['О, почерк як у лікаря, але розвʼязок правильний 👍',()=>rel('st_oksana',1)],st_petro:['Похвально. Продовжуйте в тому ж дусі.',()=>rel('st_petro',1)]},
  broken:{st_dima:['Ого, павутиння знатне 😬 Неси в гараж, за 400 перекину екран.',()=>{G.dimaFix=1;}],st_mom:['Ой лишенько, як же ти так неакуратно?! Головне, що сам цілий ❤️',null]},
  clean:{st_dima:['О, інша справа! Прямо як у готелі 😎',()=>{G.chore=G.dk;rel('st_dima',1);}],st_valya:['Ну нарешті порядок навели, любо глянути!',()=>rel('st_valya',1)]}};
-function cbPhoto(k,p){const tg=(PHT.find(([t,re])=>re.test(p))||[])[0];const R=tg&&PHR[tg]&&PHR[tg][k];if(!R)return false;msg(k,R[0],null,true);try{if(R[1])R[1]();}catch(x){}return true;}
+const PHX={cat:{st_mom:['Ой, який красунчик! 🐱 Ти ж його годуй, не тільки себе','Котик! Тільки щоб Валя не побачила 🙈'],st_oksana:['Ааа, яка милота 😍','Він у тебе спить краще, ніж ти на парах 😄','Я хочу його потискати 🥺'],st_dima:['Наш головний мешканець кімнати 😼','Він знову на моєму светрі спить?! 😤'],st_petro:['Студенте, я вам викладач, а не ветеринар.'],st_valya:null},
+ me:{st_mom:['Ой, мій красень ❤️ Тільки худий якийсь…','Синочок! ❤️ Шапку б ще вдягнув'],st_oksana:['Модель 😏','Це для резюме чи для мене? 😄'],st_dima:['Красава, бро 😎','Ти що, на побачення зібрався? 😏'],st_petro:['Дякую, я вас і так пам’ятаю.'],st_valya:['Гарний хлопець. Тільки причешися 😄']},
+ any:{st_mom:['Гарно ❤️ А ти там як, не мерзнеш?','Дякую, що ділишся ❤️ Мені так спокійніше','Яка краса! Покажу сусідці ❤️'],st_oksana:['Гарно! 📸','Ого, де це? 😮','Красиво 🙂 Ти вмієш ловити момент'],st_dima:['Вогонь 🔥','Ого, де це ти? 😮','Оце я розумію!'],st_petro:['Похвально. Але не забувайте про навчання.','Дякую. Гарний вид.'],st_valya:['Ну гарно, гарно 🙂','Ой, а я там ще не була!']}};
+function cbPhoto(k,p){const tg=(PHT.find(([t,re])=>re.test(p))||[])[0];const R=tg&&PHR[tg]&&PHR[tg][k];if(R){msg(k,R[0],null,true);try{if(R[1])R[1]();}catch(x){}return true;}
+ const grp=tg==='cat'||tg==='me'?tg:'any';const A=(PHX[grp]||{})[k];if(!A)return false;const U=G.cbU||(G.cbU={});const key='px_'+grp+k;const n=U[key]||0;U[key]=n+1;msg(k,A[n%A.length],null,true);
+ if(TASTE[k]&&TASTE[k].test(p)){const L=G.phLike||(G.phLike={});if(L[k]!==G.dk){L[k]=G.dk;rel(k,1);}}return true;}
 // друге фото за день — інша відповідь, а не те саме «Гарно!»
 const PH2={st_mom:['Ти сьогодні в нас фотограф 😄 Дякую, синку ❤️','Ой, ще одне! Я все в альбом зберігаю ❤️'],st_oksana:['Ти сьогодні фотограф 😄','Ще одне? Ти мене балуєш 🙈'],st_dima:['Бро, ти сьогодні блогер? 😂','Ок, ок, я зрозумів 😂'],st_petro:['Студенте, я ціную, але в мене пари.'],st_valya:['Ой, ще й це… Добре, добре 😄']};
 // батарея: дія → наслідок
