@@ -22,8 +22,8 @@ jobs:
           gradle-version: '8.9'
       - name: Позначити як тест
         run: |
-          sed -i "s/versionName '[^']*'/versionName '3.5-test'/" android/app/build.gradle
-          sed -i 's/версія 3\.4\.0/версія 3.5 · тест/g' index.html
+          sed -i "s/versionName '\([^']*\)'/versionName '\1-test'/" android/app/build.gradle
+          sed -i 's/версія \([0-9.]*\)/версія \1 · тест/g' index.html
       - name: Вкласти гру в застосунок
         run: |
           mkdir -p android/app/src/main/assets
@@ -34,25 +34,28 @@ jobs:
       - name: Зібрати
         working-directory: android
         env:
-          # той самий номер, що в 3.4 (збірка 100): ставиться поверх, а справжній випуск 3.5 (101+) потім оновить і його
-          VCODE: '100'
-        run: gradle assembleRelease --no-daemon --stacktrace
-      - run: cp android/app/build/outputs/apk/release/app-release.apk KryvyiRih-3.5-test.apk
+          GH_TOKEN: ${{ github.token }}
+        # номер як в останньому випуску для гравців: тест ставиться поверх, а наступний випуск оновить і тест
+        run: |
+          export VCODE=$(gh api repos/${{ github.repository }}/releases/latest --jq '.tag_name' | sed 's/[^0-9]//g')
+          echo "VCODE=$VCODE"
+          gradle assembleRelease --no-daemon --stacktrace
+      - run: cp android/app/build/outputs/apk/release/app-release.apk KryvyiRih-test.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: KryvyiRih-3.5-test
-          path: KryvyiRih-3.5-test.apk
+          name: KryvyiRih-test
+          path: KryvyiRih-test.apk
           retention-days: 7
       - name: Прибрати попередній тест
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release delete test-3.5 --cleanup-tag -y || true
+        run: gh release delete test --cleanup-tag -y || true
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: test-3.5
+          tag_name: test
           target_commitish: ${{ github.sha }}
-          name: ТЕСТ 3.5 — тільки для перевірки
-          body: Тестова збірка 3.5, не для гравців. Ставиться поверх 3.4, збереження лишаються.
-          files: KryvyiRih-3.5-test.apk
+          name: ТЕСТ — тільки для перевірки
+          body: Тестова збірка з гілки ${{ github.ref_name }}, не для гравців. Ставиться поверх останнього випуску, збереження лишаються.
+          files: KryvyiRih-test.apk
           prerelease: true
           make_latest: false
