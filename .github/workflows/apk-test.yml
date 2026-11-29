@@ -1,0 +1,58 @@
+name: Тестовий APK (не для гравців)
+on:
+  push:
+    branches: ['wip/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apk-test
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Позначити як тест
+        run: |
+          sed -i "s/versionName '[^']*'/versionName '3.5-test'/" android/app/build.gradle
+          sed -i 's/версія 3\.4\.0/версія 3.5 · тест/g' index.html
+      - name: Вкласти гру в застосунок
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html manifest.webmanifest sw.js icon-*.png apple-touch-icon.png android/app/src/main/assets/
+          cp -r img android/app/src/main/assets/
+          cp -r audio android/app/src/main/assets/
+          cp -r vid android/app/src/main/assets/
+      - name: Зібрати
+        working-directory: android
+        env:
+          # той самий номер, що в 3.4 (збірка 100): ставиться поверх, а справжній випуск 3.5 (101+) потім оновить і його
+          VCODE: '100'
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - run: cp android/app/build/outputs/apk/release/app-release.apk KryvyiRih-3.5-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KryvyiRih-3.5-test
+          path: KryvyiRih-3.5-test.apk
+          retention-days: 7
+      - name: Прибрати попередній тест
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete test-3.5 --cleanup-tag -y || true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-3.5
+          target_commitish: ${{ github.sha }}
+          name: ТЕСТ 3.5 — тільки для перевірки
+          body: Тестова збірка 3.5, не для гравців. Ставиться поверх 3.4, збереження лишаються.
+          files: KryvyiRih-3.5-test.apk
+          prerelease: true
+          make_latest: false
