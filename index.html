@@ -1213,7 +1213,7 @@ button.lk-n{cursor:pointer}.lk-ic{flex:0 0 36px;height:36px;border-radius:10px;b
 .schl{display:flex;flex-direction:column;gap:6px;margin-top:6px}.schd{display:grid;grid-template-columns:92px 1fr;gap:2px 8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
 .schd b{grid-row:span 2;font-size:13px}.schd span{font-size:14px}.schd small{opacity:.65;font-size:12px}.schd.past{opacity:.45}.schd.now{border-color:#ffd166;background:rgba(255,209,102,.12)}
 .phpic{display:block;margin:6px 10px 10px;width:calc(100% - 20px);border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:inherit;border-radius:12px;padding:9px;font-weight:600}
-.callbtn{border-color:#ffd166!important;box-shadow:0 0 0 1px rgba(255,209,102,.5) inset}
+.v1 .phone.crk::after,.lock.crk::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:30;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'><g fill='none' stroke='white' stroke-opacity='.6' stroke-width='.55' stroke-linecap='round'><path d='M62 58 L48 30 L44 4'/><path d='M62 58 L80 40 L98 34'/><path d='M62 58 L90 70 L100 92'/><path d='M62 58 L70 96 L64 140 L72 198'/><path d='M62 58 L40 74 L18 70 L0 82'/><path d='M62 58 L36 110 L30 150 L10 196'/><path d='M48 30 L30 24'/><path d='M70 96 L88 120'/><path d='M40 74 L34 92'/><path d='M36 110 L14 118'/><circle cx='62' cy='58' r='4'/><circle cx='62' cy='58' r='9' stroke-opacity='.4'/></g></svg>") center/100% 100% no-repeat}.lock.crk{position:relative} .phdead{flex:1;min-height:100%;background:#060608;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:30px;opacity:.85} .phdead b{font-size:40px} .callbtn{border-color:#ffd166!important;box-shadow:0 0 0 1px rgba(255,209,102,.5) inset}
 .wksum{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .wksum h3{margin:0 0 6px;font-size:16px}.wksum ul{list-style:none;margin:0;padding:0}.wksum li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
 .wksum li:last-child{border:0}.wksum small.up{color:#7bd88f}.wksum small.dn{color:#ff8a80}.wksum .note{margin:6px 0 0;font-size:13px}
@@ -1551,7 +1551,7 @@ function momRoad(k){const d=k==='bus'?{m:-40}:{m:-15,n:-1};add(d);G.momTrip=0;G.
 function skipPars(){G.skip=true;G.planOk=false;G.ev=null;G.clock=540;G.slot=1;try{c34Skip();}catch(x){}toMap();logp('🚶 Прогуляв пари: ввечері −2 нерви');try{c34ExpelCheck();}catch(x){}}
 
 // ---------- вибір у картці ----------
-function choose(i,forced){const e=G.ev;if(!e)return;let c=i===-1?{l:'Нічого не робити',r:'Іноді краще просто пройти повз.'}:e.c[i];if(!c)return;try{if(c.ch==='friendback'&&(c.m||0)<0)achGet('lender');}catch(x){}
+function choose(i,forced){const e=G.ev;if(!e)return;let c=i===-1?{l:'Нічого не робити',r:'Іноді краще просто пройти повз.'}:e.c[i];if(!c)return;try{if(c.ch==='friendback'&&(c.m||0)<0)achGet('lender');}catch(x){}try{crackHook(e,c);}catch(x){}
  if(c.risk&&forced===undefined&&/тіка|втек/i.test(c.l)&&!lethal(c)&&canMg()){startMg('run',{ci:i});return;}let d={m:c.m||0,n:c.n||0,h:c.h||0},r=c.r||'',fail=false;
  let ro=null;G._rk=null;if(c.risk){const ok=forced!==undefined?forced:rnd()<c.risk.p;G._rk=ok;G.risk[ok?'w':'l']++;const o=ok?c.risk.win:c.risk.lose;ro=o;d={m:d.m+(o.m||0),n:d.n+(o.n||0),h:d.h+(o.h||0)};r=(forced!==undefined?(ok?'🏃 Втік! ':'🏃 Не втік. '):ok?'🎲 Пощастило! ':'🎲 Не пощастило. ')+(o.r||'');if(o.failPlan)fail=true;if(o.ch)queueChain(o.ch,o.in||1);if(!ok&&(o.n||0)<=-50){G.deathR=o.r;G.res={kind:e.kind,t:e.t,art:e.art,r:'🎲 Не пощастило. '+o.r,d:{},dead:1};G.phase='result';G.ev=null;return;}}
  if(c.ch)queueChain(c.ch,c.in||1);
@@ -1627,9 +1627,18 @@ function travel(to,k){const R=roads(to,G.clock);if(!R.d)return '';const x=R.o.fi
  if(x.k==='walk'&&G.nerves>1&&!G.items.bike&&G.clock>=nightFrom()&&!G.items.lamp&&rnd()<(G.hard?0.5:0.3)){add({n:-1});msg+=', у темному дворі причепились гопники: −1 нерв';}
  return msg;}
 function wactsAt(loc){return (HERO.wacts[loc]||[]).filter(a=>!(a.sat&&(G.wk!==1||G.slot!==1))&&!(a.need&&G.rel[a.need[0]].r<a.need[1]));}
+function crackHook(e,c){const t=e.t||'',l=c.l||'';
+ if(/^(Розбився телефон|Тріснув екран телефону)$/.test(t)){G.crack=/скотчем|з тріснутим/i.test(l)?1:0;}
+ else if(t==='Скотч не витримав'){G.crack=/без телефона/i.test(l)?2:0;}
+ else if(t==='Новий телефон у вітрині'&&/розстрочку/i.test(l)){G.crack=0;}}
+const CRACTS={market:[{k:'fixglass',crk:1,t:'Майстерня біля ринку: нове скло',d:{m:-900},dur:60,r:'Поміняли скло за годину. Телефон як новий, гаманець — ні.',art:'cracked_phone'},{k:'usedph',crk:1,t:'Вживаний телефон на ринку',d:{m:-2000},dur:60,r:'Вживаний, але робочий. Контакти відновив, повідомлення на місці.',art:'mall_phone'}],
+ garages:[{k:'dimafix',crk:1,t:'Діма поміняє екран у гаражі',d:{m:-400},dur:90,rel:'st_dima',r:'Діма дістав екран «від донора» і за пів години все поміняв. «Тільки нікому, бо всі прийдуть».',art:'phone_repair'}],
+ mall:[{k:'newph',crk:1,t:'Новий телефон у ТЦ',d:{m:-3500,h:2},dur:60,r:'Новий телефон, камера чудова. Старий — у шухляду, на згадку.',art:'mall_phone'}]};
+(function(){try{const A=HEROES.student.hero.acts;Object.entries(CRACTS).forEach(([loc,L])=>{A[loc]=A[loc]||[];L.forEach(a=>{if(!A[loc].some(x=>x.k===a.k))A[loc].push(a);});});}catch(x){}})();
+function crackActs(loc){if(!G||!G.crack||HERO.id!=='student')return [];return (CRACTS[loc]||[]).filter(a=>(a.k!=='fixglass'&&a.k!=='dimafix')||G.crack===1).filter(a=>a.k!=='dimafix'||(G.rel.st_dima&&G.rel.st_dima.r>=2));}
 function findAct(loc,k){return (HERO.acts[loc]||[]).concat(HERO.wacts[loc]||[]).find(x=>x.k===k);}
-function actsAt(loc){const CA=callActs(loc);if(G.wk){const W=wactsAt(loc);const TW=callTw(loc);const B=(HERO.acts[loc]||[]).filter(a=>!a.c34&&!a.c35&&!TW.includes(a.k)&&!['lib','dept'].includes(a.k)&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));return CA.concat(W.concat(B).slice(0,3));}
- const X34=CA.concat(c34Acts(loc));const TW=callTw(loc);const L=(HERO.acts[loc]||[]).filter(a=>!a.c34&&!a.c35&&!TW.includes(a.k)&&!(c34On()&&G.dorm&&G.dorm.evicted&&['sleep','cook'].includes(a.k))&&!(a.k==='dept'&&c34On()&&spoiled('st_petro'))&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));if(L.length<=3)return X34.concat(L);const s=G.day%L.length;const R=[0,1,2].map(i=>L[(s+i)%L.length]);
+function actsAt(loc){const CA=callActs(loc).concat(crackActs(loc));if(G.wk){const W=wactsAt(loc);const TW=callTw(loc);const B=(HERO.acts[loc]||[]).filter(a=>!a.crk&&!a.c34&&!a.c35&&!TW.includes(a.k)&&!['lib','dept'].includes(a.k)&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));return CA.concat(W.concat(B).slice(0,3));}
+ const X34=CA.concat(c34Acts(loc));const TW=callTw(loc);const L=(HERO.acts[loc]||[]).filter(a=>!a.crk&&!a.c34&&!a.c35&&!TW.includes(a.k)&&!(c34On()&&G.dorm&&G.dorm.evicted&&['sleep','cook'].includes(a.k))&&!(a.k==='dept'&&c34On()&&spoiled('st_petro'))&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));if(L.length<=3)return X34.concat(L);const s=G.day%L.length;const R=[0,1,2].map(i=>L[(s+i)%L.length]);
  // коли сил майже нема — у гуртожитку завжди можна виспатися
  if(loc===HERO.home&&G.nerves<=2&&!R.some(a=>a.k==='sleep')){const sl=L.find(a=>a.k==='sleep');if(sl)R[2]=sl;}return X34.concat(R);}
 function effOf(a){const d=Object.assign({},a.d);if(a.k==='run'&&G.items.gym)d.n=(d.n||0)+1;return d;}
@@ -1640,7 +1649,7 @@ function doAct(loc,k,rk){const a=findAct(loc,k);if(!a)return;let msg='';if(rk===
  if(d.m>0)G.work+=d.m;if(loc==='clinic')G.fluOk=1;
  if(a.rel)rel(a.rel,3,true);
  if(a.c34){try{c34DoAct(a);}catch(x){}}
- if(a.c35){try{callDone(a);}catch(x){}}
+ if(a.c35){try{callDone(a);}catch(x){}}  if(a.crk){G.crack=0;extra+=' 📱 Телефон знову цілий.';}
  if(a.k==='cook'&&c34On()){const bn=G.veg?4:3;G.veg=0;G.borsch=(G.borsch||0)+bn;extra+=` 🍲 Борщ на ${bn} вечер${bn===4?'і':'і'}: вечеря по 70 грн.`;}else if(a.jars){G.jars+=a.jars;extra+=` 🫙 +${a.jars} закрутки.`;}
  if(a.weekly)G.weekly[a.k]=Math.floor(G.day/5);
  const wk=Math.floor(G.day/5);
@@ -2807,7 +2816,7 @@ function phoneV1(){const v=UI.phone;const wall=G.phase==='morning'?'city_morning
  let body='';const dead=(G.bat||0)<=0;
  if(v==='home')body=`<div class="phapps">${appList().map(([k,i,n])=>`<button data-a="ph" data-v="${k}"><span class="phai">${i}</span><small>${n}</small>${k==='msgs'&&G.ph.unread?`<i class="phbadge">${G.ph.unread}</i>`:''}</button>`).join('')}</div>`;
  else if(v==='radio')body=appRadio();else if(v==='msgs')body=appMsgs();else if(String(v).startsWith('th:'))body=appThread(v.slice(3));else if(v==='tasks')body=appTasks();else if(v==='dream')body=appDream();else if(v==='bank')body=appBank();else if(v==='docs')body=appDocs();else if(v==='contacts')body=appContacts();else if(v==='nav')body=appNav();else if(v==='news')body=appNews();else if(v==='wx')body=appWx();else if(v==='gal')body=appGal();else if(v==='cal')body=appCal();else if(v==='calls')body=appCalls();else if(v==='snake')body=appSnake();else if(v==='web')body=appWeb();else if(v==='more')body=appMore();else if(String(v).startsWith('pick:'))body=appPick(v.slice(5));else if(v==='gig')body=appGig();else if(String(v).startsWith('send:'))body=appSend(+v.slice(5));else if(v==='loan')body=appLoan();
- return `<div class="v1"><div id="phov"><div class="phone${v==='home'?' home':''}" style="--wall:url(${MI(wall)})"><div class="phbar"><span>${hm(G.clock)}</span><span>${v==='radio'||v==='dream'?'Кривбас-Звʼязок':d.getDate()+' '+MON_G[d.getMonth()]}</span><span class="${(G.bat||0)<=20?'low':''}">${Math.max(0,G.bat||0)}% 🔋</span></div><div class="phscr">${body}</div><div class="phnav"><button data-a="ph" data-v="home" aria-label="Додому"></button></div><button class="phx" data-a="phx" aria-label="Закрити">✕</button>${UI.phz?`<div class="phz"><img src="${SRC(HERO.img+UI.phz+'.webp')}" alt=""><button data-a="phzx">✕ Закрити</button></div>`:''}</div></div></div>`;}
+ return `<div class="v1"><div id="phov"><div class="phone${v==='home'?' home':''}${G&&G.crack?' crk':''}" style="--wall:url(${MI(wall)})"><div class="phbar"><span>${hm(G.clock)}</span><span>${v==='radio'||v==='dream'?'Кривбас-Звʼязок':d.getDate()+' '+MON_G[d.getMonth()]}</span><span class="${(G.bat||0)<=20?'low':''}">${Math.max(0,G.bat||0)}% 🔋</span></div><div class="phscr">${G&&G.crack===2?`<div class="phdead"><b>📵</b><p><b style="font-size:17px">Екран згас</b></p><p>Повідомлення приходять, але прочитати їх нема як. Вживаний телефон — на ринку, новий — у ТЦ.</p></div>`:body}</div><div class="phnav"><button data-a="ph" data-v="home" aria-label="Додому"></button></div><button class="phx" data-a="phx" aria-label="Закрити">✕</button>${UI.phz?`<div class="phz"><img src="${SRC(HERO.img+UI.phz+'.webp')}" alt=""><button data-a="phzx">✕ Закрити</button></div>`:''}</div></div></div>`;}
 function appMsgs(){const last={};G.ph.m.forEach(m=>last[m.f]=m);const L=DP.order.concat(DP.people.st_group?['st_group']:[]).filter(k=>last[k]&&knownK(k)).sort((a,b)=>last[b].id-last[a].id);
  return phHead('💬 Повідомлення')+`<div class="phlist">${L.length?L.map(k=>{const m=last[k];const un=G.ph.m.filter(x=>x.f===k&&!x.me&&!x.seen).length;const wt=G.ph.m.some(x=>x.f===k&&x.st==='new'&&x.o);return `<button class="phrow" data-a="ph" data-v="th:${k}"><img class="phic" src="${SRC(PAV(k))}" alt=""><span><b>${esc(PN(k))}</b><small>${esc((m.me?'Ти: ':'')+m.t).slice(0,60)}</small>${wt?'<em class="phwait">💬 чекає відповіді</em>':''}</span>${un?`<i>${un}</i>`:''}</button>`;}).join(''):'<p class="note">Поки тихо. Навіть шахраї не пишуть. Напиши комусь у «Контактах».</p>'}</div>`;}
 function appThread(k){const M=G.ph.m.filter(m=>m.f===k).slice(-30);G.ph.m.forEach(m=>{if(m.f===k&&!m.me)m.seen=1;});recountUnread(k);const dead=(G.bat||0)<=0;
@@ -3152,7 +3161,7 @@ function c34Pay(z){if(!c34On())return z;const U=u34(),wk=Math.floor(G.day/5),av=
 function c34Session(){if(!c34On())return;const U=u34(),av=avgGr();G.session=(av==null||av>=3)&&U.n<c34Thr().stip?'ok':'tails';}
 // мовчання: питання без відповіді до ранку
 const SILR={st_oksana:['Ти мене ігноруєш? 🙄',['Вибач, не бачив','Та зайнятий був']],st_dima:['Бро, ти живий? Чого мовчиш?',['Живий, вибач','Потім поговоримо']],st_petro:['Я чекаю на вашу відповідь.',['Вибачте, Петре Івановичу','Так, звісно']],st_valya:['Я з тобою говорю чи зі стіною? 😤',['Вибачте, тьотю Валю','Та чую я']]};
-function c34Silence(){if(!c34On()||!G.ph)return;const S=G.sil||(G.sil={});const hit={};
+function c34Silence(){if(!c34On()||!G.ph||G.crack===2)return;const S=G.sil||(G.sil={});const hit={};
  G.ph.m.forEach(m=>{if(!m.me&&m.st==='new'&&m.o&&m.dk!=null&&m.dk<G.dk){m.st='lost';if(m.c34!=='phlike'&&m.c34!=='call')hit[m.f]=1;}});
  Object.keys(hit).forEach(k=>{if(!G.rel[k])return;S[k]=(S[k]||0)+1;const n=S[k];
   if(k==='st_mom'){
@@ -3361,7 +3370,7 @@ function vidSeq(L,onEnd){if(document.getElementById('vovw'))return;let i=0,tm=nu
  play();}
 function introVid(){vidSeq([{k:'v02_city',cap:'Ти — студент першого курсу. Гуртожиток, пари і стипендія щопʼятниці.',at:6,hold:1400},{k:'v01_alarm',hold:200}]);}
 // ===================== 3.5 · ранок: екран блокування і канал новин =====================
-function lockOn(){return HERO.id==='student'&&G&&G.mode!=='day';}
+function lockOn(){return HERO.id==='student'&&G&&G.mode!=='day'&&G.crack!==2;}
 function lockTime(){return G.wk?'09:30':G.momTrip?'05:40':'07:30';}
 function lkN(ic,nm,tx,opt){opt=opt||{};return `<${opt.a?'button':'div'} class="lk-n${opt.cls?' '+opt.cls:''}"${opt.a?` data-a="${opt.a}" data-k="${opt.k||''}"`:''}><span class="lk-ic">${ic}</span><span class="lk-b"><b>${nm}</b><small>${tx}</small>${opt.btn||''}</span><time>${opt.t||''}</time></${opt.a?'button':'div'}>`;}
 function v1Lock(){if(UI.lockNews)return v1News();const d=gDate();const wd=wxToday();const W=WXD[wd]||WXD[''];const n=G.news;const L=[];
@@ -3376,7 +3385,7 @@ function v1Lock(){if(UI.lockNews)return v1News();const d=gDate();const wd=wxToda
  L.push(lkN('📅','Сьогодні',T.join('<br>')||'Нічого обовʼязкового',{t:''}));
  const say=G.dk===1?sayHTML(sLine('intro',true)):'';
  return `<div class="v1"><div class="tscr gtscr lockscr"><div class="minibar"><img src="${SRC(V1+HERO.card)}" alt="${HERO.name}"><b>${P?esc(P.pl[P.cur].name):HERO.name}</b><span>${dateLabel()}</span><button class="phbtn" data-a="phone" aria-label="Телефон">📱<i style="${G.ph.unread?'':'display:none'}">${G.ph.unread}</i></button><button class="gmapbtn" data-a="gmap" aria-label="Карта міста">🗺<i></i></button><button class="minigear" data-a="settings" aria-label="Налаштування">⚙</button></div>${weekRow()}
- <div class="lock" style="--wp:url('${SRC(G.wk?'img/menu/city_evening.webp':'img/menu/city_morning.webp')}')"><div class="lk-top"><div class="lk-time">${lockTime()}</div><div class="lk-date">${DOW[dow()]}, ${d.getDate()} ${MON_G[d.getMonth()]} · ${W[0]} ${wxTemp(0)}°</div></div>${say}<div class="lk-list">${L.join('')}</div>
+ <div class="lock${G&&G.crack?' crk':''}" style="--wp:url('${SRC(G.wk?'img/menu/city_evening.webp':'img/menu/city_morning.webp')}')"><div class="lk-top"><div class="lk-time">${lockTime()}</div><div class="lk-date">${DOW[dow()]}, ${d.getDate()} ${MON_G[d.getMonth()]} · ${W[0]} ${wxTemp(0)}°</div></div>${say}<div class="lk-list">${L.join('')}</div>
  <div class="lk-go"><button class="btn btn-main mstart" data-a="startday">${G.wk?'🌤 Вийти з дому':G.momTrip?'🏠 Прокинутись у мами':'🌞 Почати день'}</button></div></div></div></div>`;}
 function v1News(){const n=G.news;const hol=holToday();const img=hol?HOLIMG[hol]:NEWSIMG[n.t];const c=cityToday();const wc=wcard();const cr=typeof crisisNow==='function'&&crisisNow();const d=gDate();
  const post=(t,body,im)=>`<div class="nw-p">${im?`<img src="${im}" alt="">`:''}<div class="nw-b">${body}<time>${t}</time></div></div>`;
