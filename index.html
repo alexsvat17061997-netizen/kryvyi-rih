@@ -1627,8 +1627,8 @@ function travel(to,k){const R=roads(to,G.clock);if(!R.d)return '';const x=R.o.fi
  return msg;}
 function wactsAt(loc){return (HERO.wacts[loc]||[]).filter(a=>!(a.sat&&(G.wk!==1||G.slot!==1))&&!(a.need&&G.rel[a.need[0]].r<a.need[1]));}
 function findAct(loc,k){return (HERO.acts[loc]||[]).concat(HERO.wacts[loc]||[]).find(x=>x.k===k);}
-function actsAt(loc){const CA=callActs(loc);if(G.wk){const W=wactsAt(loc);const B=(HERO.acts[loc]||[]).filter(a=>!a.c34&&!a.c35&&!['lib','dept'].includes(a.k)&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));return CA.concat(W.concat(B).slice(0,3));}
- const X34=CA.concat(c34Acts(loc));const L=(HERO.acts[loc]||[]).filter(a=>!a.c34&&!a.c35&&!(a.k==='parcel'&&CA.length)&&!(c34On()&&G.dorm&&G.dorm.evicted&&['sleep','cook'].includes(a.k))&&!(a.k==='dept'&&c34On()&&spoiled('st_petro'))&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));if(L.length<=3)return X34.concat(L);const s=G.day%L.length;const R=[0,1,2].map(i=>L[(s+i)%L.length]);
+function actsAt(loc){const CA=callActs(loc);if(G.wk){const W=wactsAt(loc);const TW=callTw(loc);const B=(HERO.acts[loc]||[]).filter(a=>!a.c34&&!a.c35&&!TW.includes(a.k)&&!['lib','dept'].includes(a.k)&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));return CA.concat(W.concat(B).slice(0,3));}
+ const X34=CA.concat(c34Acts(loc));const TW=callTw(loc);const L=(HERO.acts[loc]||[]).filter(a=>!a.c34&&!a.c35&&!TW.includes(a.k)&&!(c34On()&&G.dorm&&G.dorm.evicted&&['sleep','cook'].includes(a.k))&&!(a.k==='dept'&&c34On()&&spoiled('st_petro'))&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));if(L.length<=3)return X34.concat(L);const s=G.day%L.length;const R=[0,1,2].map(i=>L[(s+i)%L.length]);
  // коли сил майже нема — у гуртожитку завжди можна виспатися
  if(loc===HERO.home&&G.nerves<=2&&!R.some(a=>a.k==='sleep')){const sl=L.find(a=>a.k==='sleep');if(sl)R[2]=sl;}return X34.concat(R);}
 function effOf(a){const d=Object.assign({},a.d);if(a.k==='run'&&G.items.gym)d.n=(d.n||0)+1;return d;}
@@ -2975,7 +2975,7 @@ function v197Special(kind){if(!G||G.mode==='day'&&G.slot>2)return false;planWeek
  return false;}
 // наслідки вибору з 1.97: розстрочка → рахунок, подарунок-предмет
 function v197AfterChoice(c,o){if(!G)return;const giv=x=>{if(!x||!x.item)return;if(x.item==='jars'){G.jars+=3;toastLater('🫙 +3 закрутки');}else if(!G.items[x.item]){G.items[x.item]=1;toastLater(`${(HERO.items[x.item]||{}).ic||'🎁'} ${(HERO.items[x.item]||{}).n||x.item} — твій!`);}};
- giv(c);giv(o);if(c.bill){(G.bills=G.bills||[]).push({t:c.bill.t,amt:c.bill.amt,due:Math.min(G.days-1,G.day+c.bill.in),late:0});logp(`🧾 ${c.bill.t}: ${c.bill.amt} грн до ${dueName(Math.min(G.days-1,G.day+c.bill.in))}`);}
+ giv(c);giv(o);if(c.bill){(G.bills=G.bills||[]).push({t:c.bill.t,amt:c.bill.amt,due:Math.min(G.days-1,G.day+c.bill.in),late:0});logp(`🧾 ${c.bill.t}: ${c.bill.amt} грн до ${dueGen(Math.min(G.days-1,G.day+c.bill.in))}`);}
  if(c.risk&&o===c.risk.win)achGet('g_risk');}
 // розстрочки списуються зранку в день строку; не вистачило — стають кредитом із пенею
 function billsMorning(msg){(G.bills2||[]).slice().forEach(b=>{if(b.due>G.day)return;G.bills2.splice(G.bills2.indexOf(b),1);if(G.money>=b.amt){add({m:-b.amt});msg.push(`🧾 ${b.t}: −${b.amt} грн`);}else{const rest=b.amt-Math.max(0,G.money);if(G.money>0)add({m:-G.money});(G.loans=G.loans||[]).push({amt:r10(rest*1.2),due:G.day,bank:true});msg.push(`🧾 ${b.t}: грошей забракло — ${rest} грн перейшли в борг банку з пенею`);}});}
@@ -3416,17 +3416,18 @@ const CALLS={
  market:{f:'st_mom',q:'Синку, купи на ринку картоплі й буряка — зваримо борщ, як удома 🥔 Там дешевше, ніж у магазині.',a:{k:'c_market',t:'Овочі для борщу (мама просила)',d:{m:-100,h:1},dur:45,r:'Набрав повну торбу: картопля, буряк, капуста. Мама буде задоволена — і наступний борщ вийде на день довше.',art:'market_buy',rel:'st_mom'},ok:()=>true},
  mall:{f:'st_oksana',q:'Ходімо сьогодні в кіно в ТЦ? 🍿 Там нова комедія.',a:{k:'c_mall',t:'Кіно з Оксаною',d:{m:-150,h:2,n:1},dur:150,r:'Сміялися на весь зал. Після кіно Оксана сказала, що давно так не відпочивала.',art:'mall_cinema',rel:'st_oksana'},ok:()=>G.rel.st_oksana.r>=2&&!spoiled('st_oksana')},
  river:{f:'st_dima',q:'Бро, після пар на рибалку? 🎣 Дід з пʼятого поверху позичить вудки.',a:{k:'c_river',t:'Рибалка з Дімою',d:{n:2,h:1},dur:150,r:'Діма впіймав окуня і фотографував його хвилин десять. Ти просто сидів біля води — і це було найкраще за тиждень.',art:'river_fishing',rel:'st_dima'},ok:()=>G.rel.st_dima.r>=1},
- stadium:{f:'st_group',q:'Кривбас сьогодні грає вдома! ⚽ Хто з нами на стадіон? Квиток 100.',a:{k:'c_stadium',t:'Кривбас з групою',d:{m:-100,h:2,n:1},dur:150,r:'Кричали так, що охрипли. Половина групи тепер знає, як тебе звати.',art:'stadium_match',rel:'st_oksana'},ok:()=>true},
- garages:{f:'st_dima',q:'Мені в гаражі принесли пʼять телефонів на ремонт. Допоможеш? 300 твої 💪',a:{k:'c_garages',t:'Ремонт телефонів у Діминому гаражі',d:{m:300,n:-1},dur:150,r:'Діма міняв екрани, ти — батареї. Гроші поділили чесно.',art:'phone_repair',rel:'st_dima'},ok:()=>G.rel.st_dima.r>=2&&!spoiled('st_dima')},
+ stadium:{f:'st_group',q:'Кривбас сьогодні грає вдома! ⚽ Хто з нами на стадіон? Квиток 100.',tw:['match'],a:{k:'c_stadium',t:'Кривбас з групою',d:{m:-100,h:2,n:1},dur:150,r:'Кричали так, що охрипли. Половина групи тепер знає, як тебе звати.',art:'stadium_match',rel:'st_oksana'},ok:()=>true},
+ garages:{f:'st_dima',q:'Мені в гаражі принесли пʼять телефонів на ремонт. Допоможеш? 350 твої 💪',tw:['phones'],a:{k:'c_garages',t:'Ремонт телефонів у Діминому гаражі',d:{m:350,n:-1},dur:150,r:'Пʼять телефонів за вечір: Діма паяв, ти розбирав і чистив. Усі пʼять запрацювали.',art:'phone_repair',rel:'st_dima'},ok:()=>G.rel.st_dima.r>=2&&!spoiled('st_dima')},
  clinic:{f:'st_petro',q:'Студенте, якщо пропускали через хворобу — принесіть довідку з поліклініки. Одну «н» зніму.',a:{k:'c_clinic',t:'Довідка для Петра Івановича',d:{m:-50},dur:120,r:'Відсидів чергу, лікар підписав довідку. Одна «н» з журналу зникне.',art:'doctor'},ok:()=>c34On()&&u34().n>0&&G.dovW!==Math.floor(G.day/5)},
- bus:{f:'st_mom',q:'Передала тобі маршруткою сумку: закрутки й пиріжки 🫙 Забери на автостанції, водій чекає до вечора.',a:{k:'c_bus',t:'Забрати мамину передачу',d:{h:1},dur:45,jars:3,r:'Важка сумка: три банки закруток і пиріжки ще теплі. Водій передав: «Мама просила, щоб ти їв нормально».',art:'mom_parcel',rel:'st_mom'},ok:()=>G.busW!==Math.floor(G.day/5)},
- office:{f:'st_group',q:'Шукають двох людей роздати листівки в центрі, 300 за дві години. Хто? 🙋',a:{k:'c_office',t:'Листівки в центрі (з групи)',d:{m:300,n:-1},dur:120,r:'Роздав усе за годину сорок. Гроші одразу на картку.',art:'flyers'},ok:()=>true}};
+ bus:{f:'st_mom',q:'Передала тобі маршруткою сумку: закрутки й пиріжки 🫙 Забери на автостанції, водій чекає до вечора.',tw:['parcel'],a:{k:'c_bus',t:'Забрати мамину передачу',d:{h:1},dur:45,jars:3,r:'Важка сумка: три банки закруток і пиріжки ще теплі. Водій передав: «Мама просила, щоб ти їв нормально».',art:'mom_parcel',rel:'st_mom'},ok:()=>G.busW!==Math.floor(G.day/5)},
+ office:{f:'st_group',q:'Шукають двох людей роздати листівки в центрі, 300 за дві години. Хто? 🙋',tw:['flyers'],a:{k:'c_office',t:'Листівки в центрі (з групи)',d:{m:300,n:-1},dur:120,r:'Роздав усе за годину сорок. Гроші одразу на картку.',art:'flyers'},ok:()=>true}};
 (function(){try{const A=HEROES.student.hero.acts;Object.entries(CALLS).forEach(([loc,c])=>{c.a.c35=1;A[loc]=A[loc]||[];if(!A[loc].some(x=>x.k===c.a.k))A[loc].unshift(c.a);});}catch(x){}})();
 function callOn(loc){return !!(G&&G.calls&&G.calls.dk===G.dk&&G.calls.L.includes(loc));}
+function callTw(loc){return callOn(loc)&&CALLS[loc]?(CALLS[loc].tw||[]):[];}
 function callActs(loc){if(!callOn(loc))return [];const c=CALLS[loc];return c?[c.a]:[];}
 function callsDaily(){if(!G.v35||P||G.callD===G.dk)return;G.callD=G.dk;G.calls={dk:G.dk,L:[]};if(G.dk<2)return;
  const P0=G.wk?Object.assign({},HERO.places,D.wplaces):HERO.places;const used={};const H=(G.callHist=(G.callHist||[]).filter(x=>x.dk>=G.dk-3));const last=[].concat(...H.map(x=>x.L));
- const C=Object.keys(CALLS).filter(l=>P0[l]&&knownK(CALLS[l].f)&&!last.includes(l)&&(()=>{try{return CALLS[l].ok();}catch(x){return false;}})()).sort(()=>rnd()-.5);
+ const wN=Math.floor(G.day/5);const C=Object.keys(CALLS).filter(l=>P0[l]&&knownK(CALLS[l].f)&&!last.includes(l)&&!(l==='bus'&&(G.weekly.parcel===wN||G.busW===wN))&&!(l==='clinic'&&G.dovW===wN)&&(()=>{try{return CALLS[l].ok();}catch(x){return false;}})()).sort(()=>rnd()-.5);
  const n=G.wk?2:(rnd()<0.5?2:1);
  for(const l of C){if(G.calls.L.length>=n)break;const c=CALLS[l];if(used[c.f])continue;used[c.f]=1;G.calls.L.push(l);
   const m=msg(c.f,c.q,['Буду! 👍','Не сьогодні'],false);if(m.dummy)continue;m.c34='call';m.call=l;}
@@ -3434,7 +3435,7 @@ function callsDaily(){if(!G.v35||P||G.callD===G.dk)return;G.callD=G.dk;G.calls={
 function callAns(m,i,k){if(i===1){if(G.calls&&G.calls.dk===G.dk)G.calls.L=G.calls.L.filter(x=>x!==m.call);msg(k,pick(['Ну добре, іншим разом 🙂','Окей, зрозумів','Шкода. Наступного разу!']),null,true);}
  else msg(k,pick(['Чекаю! 👍','Супер, домовились 🙌','Добре, до зустрічі!'])+' 📍 '+((HERO.places[m.call]||D.wplaces[m.call]||{}).n||''),null,true);}
 function callDone(a){const loc=Object.keys(CALLS).find(l=>CALLS[l].a.k===a.k);if(G.calls)G.calls.L=G.calls.L.filter(x=>x!==loc);const w=Math.floor(G.day/5);
- if(a.k==='c_market')G.veg=1;if(a.k==='c_bus')G.busW=w;
+ if(a.k==='c_market')G.veg=1;if(a.k==='c_bus'){G.busW=w;G.weekly.parcel=w;}
  if(a.k==='c_clinic'){G.dovW=w;const U=u34();if(U.n>0){U.n--;U.jr.push({dk:G.dk,day:G.day,st:'довідка',why:'довідка з поліклініки'});}}}
 
 // ===================== 3.5 · сесія в останній тиждень місяця =====================
