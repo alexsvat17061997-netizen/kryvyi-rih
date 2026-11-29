@@ -1505,7 +1505,7 @@ function wipe(){if(P)return;try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
 // ---------- нова гра ----------
 function newGame(mode,pet,opt){opt=opt||{};G=null;setHero(opt.hero||'student');NEXT_SEED=opt.daily?opt.daily*7919+20260:null;const M=Object.assign({},MODES[mode]||MODES.fast);if(opt.weeks)M.weeks=opt.weeks;if(mode==='hard'&&opt.weeks)M.dreamBase={1:1050,2:1150,4:1250}[opt.weeks]||M.dreamBase;const DRW=HERO.dreams.filter(d=>!d.w||d.w.includes(M.weeks));const dr=pick(DRW.length?DRW:HERO.dreams);
  G={v:3,hero:HERO.id,mode,days:M.weeks?M.weeks*5:1,day:0,phase:'morning',slot:0,clock:480,pos:HERO.home,
-  money:HERO.money,nerves:HERO.nerves,happy:0,maxN:M.hard?HERO.maxN-2:HERO.maxN,items:{},jars:0,pet:pet||null,
+  money:HERO.money,nerves:HERO.nerves,happy:0,maxN:M.hard&&!((opt.weeks||M.weeks)>=4)?HERO.maxN-2:HERO.maxN,items:{},jars:0,pet:pet||null,
   dream:{t:dr.t,cost:M.hard&&dr.h&&dr.h[M.weeks]!=null?dr.h[M.weeks]:dr.c&&dr.c[M.weeks]!=null?dr.c[M.weeks]:M.dreamBase+(dr.extra||0),art:dr.art||null},course:0,courseW:-1,forma:0,
   sit:{d:-1,n:0},seen:{},queue:[],log:[],ev:null,res:null,plan:null,skip:false,
   day0:null,home:null,late:0,rest:-99,stats:{earn:0,spend:0},weekly:{},ended:null,wk:0,hard:!!M.hard,hist:[HERO.money],risk:{w:0,l:0},work:0,momTrips:0,petPure:!!opt.pure,daily:opt.daily||null,rs:NEXT_SEED,optSeason:opt.season||'life',iron:!!opt.iron,bills:[]};NEXT_SEED=null;
@@ -1689,7 +1689,7 @@ function eveMg(k){if(G.petD===G.dk||!canMg())return;G.petD=G.dk;startMg(k,{back:
 
 // ---------- вечір ----------
 function petFood(){if(!G.pet||G.catMom)return 0;return G.pet==='cat'?(G.petPure?60:30):(G.petPure?70:35);}
-function pobutCost(){const c=typeof crisisNow==='function'&&crisisNow();return Math.max(0,Math.round((c34On()&&G.dorm&&G.dorm.evicted?100:HERO.pobut)*(G.hard?1.3:1))+petFood()-(c34On()&&(G.borsch||0)>0?80:G.jars>0?50:0)+worldDinner()+(c&&c.k==='blackout'?40:0));}
+function pobutCost(){const c=typeof crisisNow==='function'&&crisisNow();return Math.max(0,Math.round((c34On()&&G.dorm&&G.dorm.evicted?100:HERO.pobut)*(G.hard?(G.days>=20?1.15:1.3):1))+petFood()-(c34On()&&(G.borsch||0)>0?80:G.jars>0?50:0)+worldDinner()+(c&&c.k==='blackout'?40:0));}
 function petJoy(){if(!G.pet||G.catMom)return 0;return (G.pet==='dog'?1:0)+(G.petPure?(G.pet==='dog'?2:1):0);}
 function useFood(){if(c34On()&&(G.borsch||0)>0)G.borsch--;else if(G.jars>0)G.jars--;}
 function evening(pay){const c=pobutCost();if(pay==='debt'){G.debt=(G.debt||0)+c;add({h:-1});logp(`🤝 Діма позичив ${c} грн на вечерю — віддаси зі ${HERO.t.payGen}`);useFood();}else if(pay){if(G.money<c)return;add({m:-c});useFood();}else add({n:-2,h:-1});
@@ -1704,7 +1704,7 @@ function sleep(){G.evDone=false;try{if(c34On()&&dorm().evicted)G.momTrip=1;}catc
  G.day++;startDay();save();}
 
 // ---------- зарплата і кінець ----------
-function payday(){react('pay');let z=HERO.zp;try{z=c34Pay(z);}catch(x){}if(G.debt){add({m:-G.debt});G.payDebt=G.debt;G.debt=0;}if(G.courseW===Math.floor(G.day/5)&&G.course>=3)z+=150;if(G.mode==='day')z=0;z+=worldPay();{const c=typeof crisisNow==='function'&&crisisNow();if(c&&c.k==='cuts')z=r10(z*0.8);}add({m:z});G.pay={z};
+function payday(){react('pay');let z=HERO.zp;try{z=c34Pay(z);}catch(x){}if(G.debt){add({m:-G.debt});G.payDebt=G.debt;G.debt=0;}if(G.courseW===Math.floor(G.day/5)&&G.course>=3)z+=150;if(G.mode==='day')z=0;z+=worldPay();{const c=typeof crisisNow==='function'&&crisisNow();if(c&&c.k==='cuts')z=r10(z*(G.days>=20?0.9:0.8));}add({m:z});G.pay={z};
  const last=G.mode==='day'||G.day+1>=G.days;if(last){try{c34Session();}catch(x){}}if(G.payNote)toastLater(G.payNote);
  if(last&&P&&P.family&&P.famDream!=null){G.dreamOk=P.famDream;}else if(last){G.money+=G.jar||0;G.jar=0;G.dreamOk=G.money>=G.dream.cost;if(P&&P.family)P.famDream=G.dreamOk;if(G.dreamOk)add({m:-G.dream.cost,h:5});}
  G.payLast=last;}
@@ -3001,17 +3001,17 @@ function famSync(){if(!P||!P.family)return;if(G&&P.pl[P.cur]&&P.pl[P.cur].G===G)
 
 // ---------- 🧾 рахунки: сам платиш у Банку до кінця дня строку (як у 1.97) ----------
 function billsWeek(msg){const w=Math.floor(G.day/5);if(G.wk||G.mode==='day'&&G.day>0)return;if(G.billW===w)return;G.billW=w;
- const fam=P&&P.family&&P.pl.indexOf(P.pl[P.cur])>0;const k=G.hard?1.25:1;const add1=(t,amt,wd)=>G.bills.push({t,amt:r10(amt*k),due:G.mode==='day'?0:w*5+wd,late:0});
+ const fam=P&&P.family&&P.pl.indexOf(P.pl[P.cur])>0;const k=G.hard?(G.days>=20?1.1:1.25):1;const add1=(t,amt,wd)=>G.bills.push({t,amt:r10(amt*k),due:G.mode==='day'?0:w*5+wd,late:0});
  if(!fam){HERO.bills.forEach(b=>{if(b.t==='Гуртожиток'&&G.dorm&&G.dorm.evicted)return;add1(b.t,b.amt,b.dow);});if(G.season==='winter')add1('Опалення',150,2);}
  if(G.bills.length)msg.push(`🧾 Рахунки тижня: ${G.bills.map(b=>b.t+' '+b.amt).join(', ')} — оплати в 📱 Банку`);}
 function billsDue(){return (G.bills||[]).filter(b=>b.due<=G.day);}
 function payBill(i){const b=(G.bills||[])[i];if(!b||G.money<b.amt)return;add({m:-b.amt});G.bills.splice(i,1);toastLater(`✅ ${b.t} оплачено`);snd('coin');save();}
 // увечері: неоплачене зі строком сьогодні — пеня 20%, −1 нерв, строк завтра
-function billsEvening(){(G.bills||[]).forEach(b=>{if(b.due<=G.day){b.amt=r10(b.amt*1.2);b.due=G.day+1;b.late++;add({n:-1});logp(`🧾 «${b.t}» не оплачено: пеня, тепер ${b.amt} грн, −1 нерв`);}});}
+function billsEvening(){let hit=0;(G.bills||[]).forEach(b=>{if(b.due<=G.day){b.amt=r10(b.amt*1.2);b.due=G.day+1;b.late++;if(!hit){add({n:-1});hit=1;logp(`🧾 «${b.t}» не оплачено: пеня, тепер ${b.amt} грн, −1 нерв`);}else logp(`🧾 «${b.t}» не оплачено: пеня, тепер ${b.amt} грн`);}});}
 // ---------- 🔥 хардкор: криза щотижня на 3 дні ----------
 var CRISES=[{k:'flu',t:'Епідемія грипу',x:'Пів міста на лікарняному. Поки не сходиш у поліклініку, щоранку −1 нерв.'},{k:'prices',t:'Ціни злетіли',x:'Три дні все на 25% дорожче: від хліба до таксі.'},{k:'blackout',t:'Блекаут',x:'Три дні графіки відключень: вечеря дорожча на 40 грн, а без павербанка щовечора −1 нерв.'},{k:'cuts',t:'Скорочення виплат',x:'Цього тижня виплата буде на 20% меншою.'},{k:'crime',t:'Хвиля крадіжок',x:'Три дні місто неспокійне: жорстких пригод більше.'},{k:'water',t:'Аварія на водоканалі',x:'Три дні без води: щоранку −1 нерв і 30 грн на воду в пляшках.'}];
 function crisisNow(){if(!G||!G.hard||!G.crisis)return null;const c=G.crisis;return (G.day>=c.from&&G.day<c.from+3)||c.k==='cuts'&&Math.floor(G.day/5)===Math.floor(c.from/5)?CRISES.find(x=>x.k===c.k):null;}
-function crisisMorning(msg){if(!G.hard||G.wk)return;if(G.day>0&&((G.day%5===0&&G.days<20)||(typeof crisisNow==='function'&&crisisNow()))){add({n:-1});msg.push('😮‍💨 Хардкор: важкий ранок, −1 😌');}const w=Math.floor(G.day/5);if(G.crisisW!==w){G.crisisW=w;const used=G.crisisU||[];const pool=CRISES.filter(c=>!used.includes(c.k));const c=pick(pool.length?pool:CRISES);G.crisis={k:c.k,from:w*5+Math.floor(rnd()*3)};G.crisisU=used.concat(c.k);}
+function crisisMorning(msg){if(!G.hard||G.wk)return;if(G.day>0&&((G.day%5===0&&G.days<20)||(typeof crisisNow==='function'&&crisisNow()&&(G.days<20||G.day===G.crisis.from)))){add({n:-1});msg.push('😮‍💨 Хардкор: важкий ранок, −1 😌');}const w=Math.floor(G.day/5);if(G.crisisW!==w){G.crisisW=w;const used=G.crisisU||[];const pool=CRISES.filter(c=>!used.includes(c.k));const c=pick(pool.length?pool:CRISES);G.crisis={k:c.k,from:w*5+Math.floor(rnd()*3)};G.crisisU=used.concat(c.k);}
  const c=crisisNow();if(!c)return;if(G.day===G.crisis.from)msg.push(`🔥 Криза: ${c.t}. ${c.x}`);
  if(c.k==='flu'&&!G.fluOk){add({n:-1});msg.push('🤒 Грип: −1 нерв (поліклініка допоможе)');}if(c.k==='water'){add({n:-1,m:-30});msg.push('🚱 Без води: −1 нерв, −30 грн');}}
 function crisisPrice(m){const c=crisisNow();return c&&c.k==='prices'&&m<0?r10(m*1.25):m;}
