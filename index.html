@@ -3547,7 +3547,7 @@ function cbFire(id,o){o=o||{};if(!G||!c34On()||!CB[id])return false;const cd=CBC
  if(o.when==='morning'){if(!Q.some(x=>x.id===id&&x.dk===G.dk+1))Q.push({id,dk:G.dk+1,t:o.t||''});return true;}
  if(!cbFree(D.k)){if(!Q.some(x=>x.id===id&&x.dk===G.dk))Q.push({id,dk:G.dk,t:o.t||''});return false;}
  return cbSend(id,o.t);}
-function cbSend(id,t){const D=CB[id];(G.cbL||(G.cbL={}))[id]=G.dk;const m=msg(D.k,cbText(id).replace('{t}',t||'контрольна'),D.o.map(x=>x[0]));if(m.dummy)return false;m.cb=id;return true;}
+function cbSend(id,t){const D=CB[id];(G.cbL||(G.cbL={}))[id]=G.dk;const FT=id==='o_five'&&G.day===0?'Ого, з першого ж дня пʼятірка в Петра Івановича 😮 Ти що, заздалегідь готувався?':null;const m=msg(D.k,FT||cbText(id).replace('{t}',t||'контрольна'),D.o.map(x=>x[0]));if(m.dummy)return false;m.cb=id;return true;}
 // черга: що не встигло — пробуємо знову; старше дня — забуваємо
 function cbTick(){if(!G||!c34On())return;if(G.tupQ&&G.tupQ.length){G.tupQ=G.tupQ.filter(x=>{if(x.dk>G.dk)return true;if(!busy(x.k))msg(x.k,x.t);return false;});}if(!G.cbQ)return;G.cbQ=G.cbQ.filter(x=>x.dk>=G.dk-0&&x.dk<=G.dk+1);
  G.cbQ.slice().forEach(x=>{if(x.dk!==G.dk)return;if(cbFree(CB[x.id].k)&&cbSend(x.id,x.t))G.cbQ=G.cbQ.filter(y=>y!==x);});}
