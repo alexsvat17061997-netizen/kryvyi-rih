@@ -3207,8 +3207,10 @@ function c34DoAct(a){const U=u34(),D=dorm();c34Earn(a);
  if(a.c34==='otrab'){U.n=Math.max(0,U.n-1);U.jr.push({dk:G.dk,day:G.day,st:'відпр',why:'відпрацював пропуск'});if(U.stipOff&&U.n<c34Thr().stip&&(avgGr()==null||avgGr()>=3)){U.stipOff=false;msg('st_petro','Пропуски відпрацьовані. Стипендію повертаємо з наступної пʼятниці.',null,true);toastLater('🎓 Стипендію повернуть з пʼятниці');}}
  if(a.c34==='peace'){D.evicted=false;D.s=2;G.momTrip=0;rel('st_valya',3,true);msg('st_valya','Ну добре, повертайся. Але ще раз — і все 😤',null,true);}
  if(a.c34==='chore'){G.chore=G.dk;G.choreMiss=0;rel('st_dima',1);}}
-function c34Chores(){if(!c34On())return;const D=dorm();if(D.evicted)return;if(G.dk%3===0&&G.dk>=3&&G.chore!==G.dk)cbFire('d_chore');const prev=G.dk-1;if(prev%3!==0||prev<3)return;if(G.chore===prev)return;
- G.choreMiss=(G.choreMiss||0)+1;if(G.choreMiss>=2){G.choreMiss=0;rel('st_dima',-1,true);}cbFire('d_chore_miss');}
+// черговий по кімнаті — раз на тиждень
+function choreDay(d){return d>=3&&(d-3)%7===0;}
+function c34Chores(){if(!c34On())return;const D=dorm();if(D.evicted)return;if(choreDay(G.dk)&&G.chore!==G.dk)cbFire('d_chore');const prev=G.dk-1;if(!choreDay(prev))return;if(G.chore===prev)return;
+ G.choreMiss=(G.choreMiss||0)+1;if(G.choreMiss>=1){G.choreMiss=0;rel('st_dima',-1,true);}cbFire('d_chore_miss');}
 // чайник і газ
 function c34Daily(){if(!c34On())return;const D=dorm();
  if(!G.kettleEv&&G.day>=1&&!D.evicted&&rnd()<0.12){G.kettleEv=G.dk;queueChain('c34_kettle',0);}
@@ -3330,8 +3332,8 @@ function c34Gig(i){const g=GIGS[i];if(!g||G.gigD===G.dk||G.phase!=='map'||!c34On
 function c34ActOk(a){const U=u34(),D=dorm();switch(a.c34){
  case 'otrab':return U.n>0&&(U.talked||U.stipOff);
  case 'peace':return D.evicted;
- case 'chore':return G.dk%3===0&&G.chore!==G.dk&&!D.evicted;
- case 'durak':return G.dk%3===0&&G.chore!==G.dk&&G.durD!==G.dk&&!D.evicted;
+ case 'chore':return choreDay(G.dk)&&G.chore!==G.dk&&!D.evicted;
+ case 'durak':return choreDay(G.dk)&&G.chore!==G.dk&&G.durD!==G.dk&&!D.evicted;
  case 'tutor':return (dow()===1||dow()===3)&&G.tutD!==G.dk;
  case 'repair':return G.rel.st_dima.r>=3&&!D.evicted&&G.weekly.repair!==Math.floor(G.day/5);
  case 'weed':return G.hard&&G.weed&&G.weedD!==G.dk;}return false;}
