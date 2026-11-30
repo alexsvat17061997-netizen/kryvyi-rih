@@ -1653,8 +1653,8 @@ const ACTR={fish:['Наслухався історій про щуку на пі
  code:['Перший цикл, перший баг і перша маленька перемога.','Програма нарешті запустилась. Ти закричав так, що Діма прокинувся.','Три години на одну помилку з комою. Зате тепер не забудеш.']};
 function actR(a){const L=ACTR[a.k];if(!L||!G)return a.r;const U=G.actU||(G.actU={});const n=U[a.k]||0;U[a.k]=n+1;return L[n%L.length];}
 function findAct(loc,k){return (HERO.acts[loc]||[]).concat(HERO.wacts[loc]||[]).find(x=>x.k===k);}
-function actsAt(loc){const CA=callActs(loc).concat(crackActs(loc));if(G.wk){const W=wactsAt(loc);const TW=callTw(loc);const B=(HERO.acts[loc]||[]).filter(a=>!a.crk&&!a.c34&&!a.c35&&!TW.includes(a.k)&&!['lib','dept'].includes(a.k)&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));return CA.concat(W.concat(B).slice(0,3));}
- const X34=CA.concat(c34Acts(loc));const TW=callTw(loc);const L=(HERO.acts[loc]||[]).filter(a=>!a.crk&&!a.c34&&!a.c35&&!TW.includes(a.k)&&!(c34On()&&G.dorm&&G.dorm.evicted&&['sleep','cook'].includes(a.k))&&!(a.k==='dept'&&c34On()&&spoiled('st_petro'))&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5)));if(L.length<=3)return X34.concat(L);const s=G.day%L.length;const R=[0,1,2].map(i=>L[(s+i)%L.length]);
+function actsAt(loc){const CA=callActs(loc).concat(crackActs(loc));if(G.wk){const W=wactsAt(loc);const TW=callTw(loc);const B=(HERO.acts[loc]||[]).filter(a=>!a.crk&&!a.c34&&!a.c35&&!TW.includes(a.k)&&!['lib','dept'].includes(a.k)&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5))&&!(G.v35&&a.k==='parcel'));return CA.concat(W.concat(B).slice(0,3));}
+ const X34=CA.concat(c34Acts(loc));const TW=callTw(loc);const L=(HERO.acts[loc]||[]).filter(a=>!a.crk&&!a.c34&&!a.c35&&!TW.includes(a.k)&&!(c34On()&&G.dorm&&G.dorm.evicted&&['sleep','cook'].includes(a.k))&&!(a.k==='dept'&&c34On()&&spoiled('st_petro'))&&!(a.weekly&&G.weekly[a.k]===Math.floor(G.day/5))&&!(G.v35&&a.k==='parcel'));if(L.length<=3)return X34.concat(L);const s=G.day%L.length;const R=[0,1,2].map(i=>L[(s+i)%L.length]);
  // коли сил майже нема — у гуртожитку завжди можна виспатися
  if(loc===HERO.home&&G.nerves<=2&&!R.some(a=>a.k==='sleep')){const sl=L.find(a=>a.k==='sleep');if(sl)R[2]=sl;}return X34.concat(R);}
 function effOf(a){const d=Object.assign({},a.d);if(a.k==='run'&&G.items.gym)d.n=(d.n||0)+1;return d;}
@@ -3485,7 +3485,7 @@ const CB={
   o:[['Дякую! Кава за мною','Запамʼятала 😏',()=>{G.tasks.push({k:'st_oksana',loc:'uni',item:'каву для Оксани',day:G.day});cbFlag('cover');}],['Ти найкраща','Знаю 😌 Але кава все одно за тобою',()=>cbFlag('cover')]]},
  o_two:{k:'st_oksana',m:['Бачу в журналі двійку 😬 Хочеш, покажу, як я робила?','Ну ти дав із цією двійкою 😬 Давай розберемо, поки не пізно?'],
   o:[['Давай, буду вдячний','Тоді завтра після пар у бібліотеці 📚',()=>{G.prep=1;rel('st_oksana',1);toastLater('📚 Оксана допоможе: наступна оцінка +1');}],['Сам розберусь','Окей. Якщо що — пиши.']]},
- o_five:{k:'st_oksana',m:['Пʼятірка у Петра Івановича?! 😮 Ти що, вночі вчив?','Ого, пʼятірка! 😮 Де ти так підготувався?'],
+ o_five:{k:'st_oksana',m:['Пʼятірка у Петра Івановича?! 😮 Ти що, вночі вчив?','Ого, пʼятірка! 😮 Де ти так підготувався?','Бачила журнал — знову пʼятірка 👏 Даси списати конспект?','Петро Іванович тебе сьогодні хвалив при всіх 😄'],
   o:[['Талант 😎','Ага, талант 😂 Молодець.'],['Вчив до другої ночі','Видно. Поважаю 👍',()=>rel('st_oksana',1)]]},
  o_test:{k:'st_oksana',m:['Нагадую: завтра {t} 📚 Не забудь підготуватися.','Не забудь, завтра {t}. Без шпор — палять одразу 📵'],
   o:[['Дякую, сідаю вчити','Бібліотека до 20:00, якщо що 😉',()=>cbFlag('lab')],['Завтра подумаю','Ну-ну 😅']]},
@@ -3516,7 +3516,7 @@ const CB={
  m_weather:{k:'st_mom',m:['Синку, на вулиці дощ — візьми парасолю ☔','Добрий ранок, синку ❤️ Там погода зіпсувалася, вдягнися тепліше.'],
   o:[['Взяв, мам ❤️','От і добре ❤️'],['Мам, я дорослий','Дорослий, а шапку не носиш 😄']]},
  m_dinner:{k:'st_mom',m:['Синку, що в тебе на вечерю? Скинь фото 🍲','Ти вже вечеряв, синку? Покажи хоч, що їси 🍲'],
-  o:[['📷 Надіслати фото',null,()=>{UI.phone='pick:st_mom';}],['Мам, потім','Ну добре… але поїж обовʼязково ❤️']]},
+  o:[['📷 Надіслати фото',null,()=>{G.momDin=G.dk;UI.phone='pick:st_mom';}],['Мам, потім','Ну добре… але поїж обовʼязково ❤️']]},
  m_money:{k:'st_mom',m:['Синку, тобі грошей не треба? Тільки чесно.','Щось мені підказує, що в тебе гроші закінчуються. Скинути трохи?'],
   o:[['Трохи б не завадило','Скинула 200. Тільки на їжу! ❤️',()=>add({m:200})],['Все є, мам','Ну дивись. Як що — кажи ❤️']]},
  m_dead:{k:'st_mom',m:['Синку, чого не відповідаєш?! Я вже Дімі писала 😢','Де ти пропав, я вже вся знервувалася! Дзвоню — поза зоною 😢'],
@@ -3547,7 +3547,7 @@ function cbFire(id,o){o=o||{};if(!G||!c34On()||!CB[id])return false;const cd=CBC
  if(o.when==='morning'){if(!Q.some(x=>x.id===id&&x.dk===G.dk+1))Q.push({id,dk:G.dk+1,t:o.t||''});return true;}
  if(!cbFree(D.k)){if(!Q.some(x=>x.id===id&&x.dk===G.dk))Q.push({id,dk:G.dk,t:o.t||''});return false;}
  return cbSend(id,o.t);}
-function cbSend(id,t){const D=CB[id];(G.cbL||(G.cbL={}))[id]=G.dk;const FT=id==='o_five'&&G.day===0?'Ого, з першого ж дня пʼятірка в Петра Івановича 😮 Ти що, заздалегідь готувався?':null;const m=msg(D.k,FT||cbText(id).replace('{t}',t||'контрольна'),D.o.map(x=>x[0]));if(m.dummy)return false;m.cb=id;return true;}
+function cbSend(id,t){const D=CB[id];const L0=G.cbL||{};if((id==='d_pay'&&L0.d_broke===G.dk)||(id==='d_broke'&&L0.d_pay===G.dk))return true;if(id==='d_chore_miss'&&G.ph.m.some(m=>m.f==='st_dima'&&m.dk===G.dk&&/прибра/.test(m.t||'')))return true;(G.cbL||(G.cbL={}))[id]=G.dk;const FT=id==='o_five'&&G.day===0?'Ого, з першого ж дня пʼятірка в Петра Івановича 😮 Ти що, заздалегідь готувався?':null;const m=msg(D.k,FT||cbText(id).replace('{t}',t||'контрольна'),D.o.map(x=>x[0]));if(m.dummy)return false;m.cb=id;return true;}
 // черга: що не встигло — пробуємо знову; старше дня — забуваємо
 function cbTick(){if(!G||!c34On())return;if(G.tupQ&&G.tupQ.length){G.tupQ=G.tupQ.filter(x=>{if(x.dk>G.dk)return true;if(!busy(x.k))msg(x.k,x.t);return false;});}if(!G.cbQ)return;G.cbQ=G.cbQ.filter(x=>x.dk>=G.dk-0&&x.dk<=G.dk+1);
  G.cbQ.slice().forEach(x=>{if(x.dk!==G.dk)return;if(cbFree(CB[x.id].k)&&cbSend(x.id,x.t))G.cbQ=G.cbQ.filter(y=>y!==x);});}
@@ -3571,9 +3571,10 @@ const PHR={cheap:{st_mom:[()=>G.busW>=Math.floor(G.day/5)-1||G.cheapW===Math.flo
  clean:{st_dima:['О, інша справа! Прямо як у готелі 😎',()=>{G.chore=G.dk;rel('st_dima',1);}],st_valya:['Ну нарешті порядок навели, любо глянути!',()=>rel('st_valya',1)]}};
 const PHX={cat:{st_mom:['Ой, який красунчик! 🐱 Ти ж його годуй, не тільки себе','Котик! Тільки щоб Валя не побачила 🙈'],st_oksana:['Ааа, яка милота 😍','Він у тебе спить краще, ніж ти на парах 😄','Я хочу його потискати 🥺'],st_dima:['Наш головний мешканець кімнати 😼','Він знову на моєму светрі спить?! 😤'],st_petro:['Студенте, я вам викладач, а не ветеринар.'],st_valya:null},
  me:{st_mom:['Ой, мій красень ❤️ Тільки худий якийсь…','Синочок! ❤️ Шапку б ще вдягнув'],st_oksana:['Модель 😏','Це для резюме чи для мене? 😄'],st_dima:['Красава, бро 😎','Ти що, на побачення зібрався? 😏'],st_petro:['Дякую, я вас і так пам’ятаю.'],st_valya:['Гарний хлопець. Тільки причешися 😄']},
+ food:{st_oksana:['Смачного! А я знову без обіду 😅','О, і мені таке хочу 🤤','Студентський делікатес 😄'],st_petro:['Студенте, я ваш викладач, а не кулінарний критик.','Смачного. Але на парі не їжте.'],st_valya:['Ой, хіба ж це їжа? Заходь, пиріжком нагодую 🥧','Смачного, синку. Тільки крихти в коридорі не лиши!']},
  any:{st_mom:['Гарно ❤️ А ти там як, не мерзнеш?','Дякую, що ділишся ❤️ Мені так спокійніше','Яка краса! Покажу сусідці ❤️'],st_oksana:['Гарно! 📸','Ого, де це? 😮','Красиво 🙂 Ти вмієш ловити момент'],st_dima:['Вогонь 🔥','Ого, де це ти? 😮','Оце я розумію!'],st_petro:['Похвально. Але не забувайте про навчання.','Дякую. Гарний вид.'],st_valya:['Ну гарно, гарно 🙂','Ой, а я там ще не була!']}};
-function cbPhoto(k,p){const tg=(PHT.find(([t,re])=>re.test(p))||[])[0];const R=tg&&PHR[tg]&&PHR[tg][k];if(R){msg(k,typeof R[0]==='function'?R[0]():R[0],null,true);try{if(R[1])R[1]();}catch(x){}return true;}
- const grp=tg==='cat'||tg==='me'?tg:'any';const A=(PHX[grp]||{})[k];if(!A)return false;const U=G.cbU||(G.cbU={});const key='px_'+grp+k;const n=U[key]||0;U[key]=n+1;msg(k,A[n%A.length],null,true);
+function cbPhoto(k,p){const tg=(PHT.find(([t,re])=>re.test(p))||[])[0];if(k==='st_mom'&&G.momDin===G.dk){G.momDin=-1;if(tg!=='cheap'&&tg!=='good'){msg(k,pick(['Гарно, але це ж не вечеря 😄 Що ти їв, синку?','А їжа де? 😄 Я ж про вечерю питала ❤️']),null,true);return true;}}const R=tg&&PHR[tg]&&PHR[tg][k];if(R){msg(k,typeof R[0]==='function'?R[0]():R[0],null,true);try{if(R[1])R[1]();}catch(x){}return true;}
+ const grp=tg==='cat'||tg==='me'?tg:(tg==='cheap'||tg==='good')?'food':'any';const A=(PHX[grp]||{})[k];if(!A)return false;const U=G.cbU||(G.cbU={});const key='px_'+grp+k;const n=U[key]||0;U[key]=n+1;msg(k,A[n%A.length],null,true);
  if(TASTE[k]&&TASTE[k].test(p)){const L=G.phLike||(G.phLike={});if(L[k]!==G.dk){L[k]=G.dk;rel(k,1);}}return true;}
 // друге фото за день — інша відповідь, а не те саме «Гарно!»
 const PH2={st_mom:['Ти сьогодні в нас фотограф 😄 Дякую, синку ❤️','Ой, ще одне! Я все в альбом зберігаю ❤️'],st_oksana:['Ти сьогодні фотограф 😄','Ще одне? Ти мене балуєш 🙈'],st_dima:['Бро, ти сьогодні блогер? 😂','Ок, ок, я зрозумів 😂'],st_petro:['Студенте, я ціную, але в мене пари.'],st_valya:['Ой, ще й це… Добре, добре 😄']};
